@@ -26,6 +26,9 @@ label{display:block;font-size:12px;font-weight:800;color:#997987;margin-bottom:7
 @media(max-width:650px){.gym-grid{grid-template-columns:1fr}}
 
 #account-panel{background:linear-gradient(120deg,#fff,#fff6fa)}#cloud-status{min-height:18px}#google-login,#google-logout{white-space:nowrap}
+
+.closet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px}.closet-item{border:1px solid var(--line);background:#fff8fb;border-radius:15px;padding:9px;min-width:0}.closet-item img{width:100%;height:145px;object-fit:cover;border-radius:10px;background:#fff}.closet-item b{display:block;font-size:12px;margin:7px 0 3px}.closet-item small{color:var(--muted);font-size:10px}.outfit-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.outfit-piece{background:#fff7fa;border-radius:13px;padding:8px;text-align:center;min-width:0}.outfit-piece img{width:100%;height:150px;object-fit:cover;border-radius:9px}.outfit-piece b{display:block;font-size:11px;margin-top:6px}.style-note{background:#f0f8ff;border-radius:13px;padding:12px;font-size:12px;line-height:1.5}
+.mannequin-stage{display:grid;grid-template-columns:minmax(150px, .9fr) minmax(0,1.1fr);gap:12px;align-items:center;background:linear-gradient(145deg,#fff5f8,#f7f2ff);border:1px solid #f3dce6;border-radius:18px;padding:12px;margin-top:10px}.mannequin-wrap{display:flex;justify-content:center;align-items:center;min-height:270px;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#fff9fc 68%,transparent 70%);border-radius:14px}.mannequin-svg{height:270px;width:100%;max-width:190px;overflow:visible;transition:all .25s ease}.mannequin-copy{font-size:12px;line-height:1.55;color:var(--muted)}.mannequin-copy b{display:block;color:#c95f89;font-size:14px;margin-bottom:6px}.mannequin-pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.mannequin-piece{background:#fff7fa;border-radius:12px;padding:7px;text-align:center;font-size:11px}.mannequin-piece img{width:100%;height:110px;object-fit:contain;border-radius:8px;background:white}.mannequin-piece b{display:block;margin-top:5px}@media(max-width:600px){.outfit-board{grid-template-columns:repeat(2,minmax(0,1fr))}.outfit-piece img{height:125px}.mannequin-stage{grid-template-columns:1fr}.mannequin-wrap{min-height:240px}.mannequin-svg{height:245px}.mannequin-pieces{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><img class="logo" src="kitty-icon.png" alt="Kitty app icon"><div><h1>Kitty's app</h1><small>YOUR LITTLE BODY CARE DIARY</small></div></div><div class="pill">made with love ✿</div></header>
@@ -47,7 +50,7 @@ label{display:block;font-size:12px;font-weight:800;color:#997987;margin-bottom:7
 </section>
 
 <section class="hero"><div class="eyebrow">A LITTLE LOVE FOR YOURSELF</div><h2>Hi, Kitty! ♡</h2><p>Chăm sóc bản thân từng chút một, mỗi ngày đều là tiến bộ.</p><div class="date" id="today"></div></section>
-<nav class="tabs"><button class="tab active" data-tab="bmi">♡ BMI</button><button class="tab" data-tab="cal">✿ Calorie</button><button class="tab" data-tab="gym">🏋 Gym Planner</button></nav>
+<nav class="tabs"><button class="tab active" data-tab="bmi">♡ BMI</button><button class="tab" data-tab="cal">✿ Calorie</button><button class="tab" data-tab="gym">🏋 Gym Planner</button><button class="tab" data-tab="closet">🎀 Closet</button></nav>
 <section class="section active" id="bmi">
 <div><h3 class="section-title">BMI Calculator ♡</h3><p class="sub">Tìm hiểu chỉ số khối cơ thể của em.</p></div>
 <div class="panel"><div class="grid2"><div><label for="bweight">Cân nặng (kg)</label><input id="bweight" type="number" min="1" max="500" placeholder="Ví dụ: 73"></div><div><label for="bheight">Chiều cao (cm)</label><input id="bheight" type="number" min="50" max="250" placeholder="Ví dụ: 165"></div></div><button class="primary" id="bcalc" style="margin-top:15px">Calculate BMI →</button></div>
@@ -110,7 +113,23 @@ label{display:block;font-size:12px;font-weight:800;color:#997987;margin-bottom:7
   </div>
   <div class="panel"><h3 style="font-size:15px;margin:0 0 10px">Thư viện bài tập & hướng dẫn</h3><div class="gym-grid" id="gym-library"></div></div>
   <div class="panel"><h3 style="font-size:15px;margin:0 0 8px">Theo dõi tiến độ & tăng mức tạ</h3><p class="note" style="margin-top:0">Mỗi lần lưu bài tập ở tab Calorie, app ghi lại sets, reps và mức tạ tại đây. Chỉ tăng tạ khi em hoàn thành đủ reps với kỹ thuật ổn định và còn kiểm soát được động tác.</p><div id="training-history"><p class="note">Chưa có buổi tập được lưu.</p></div><div class="progress-note" id="load-suggestion">Lưu buổi tập đầu tiên để bắt đầu theo dõi tiến độ.</div></div>
-</section><div class="footer">Made with ♡ for Kitty · Kitty's app v4.0 · Cloud Sync</div></main>
+</section>
+<section class="section" id="closet">
+ <div><h3 class="section-title">Kitty's Closet 🎀</h3><p class="sub">Tủ đồ số của em · phối outfit từ những món em đang có.</p></div>
+ <div class="panel"><h3 style="font-size:15px;margin:0 0 10px">01 · My style & body profile</h3><div class="grid2">
+  <div><label for="style-height">Chiều cao (cm)</label><input id="style-height" type="number" min="100" max="220" placeholder="Ví dụ: 160"></div>
+  <div><label for="style-weight">Cân nặng (kg) · tùy chọn</label><input id="style-weight" type="number" min="30" max="250" placeholder="Không bắt buộc"></div>
+  <div><label for="style-shape">Dáng người (em tự chọn)</label><select id="style-shape"><option value="">Chưa chọn</option><option>Đồng hồ cát</option><option>Quả lê</option><option>Quả táo</option><option>Chữ nhật</option><option>Tam giác ngược</option><option>Không chắc</option></select></div>
+  <div><label for="style-vibe">Phong cách yêu thích</label><select id="style-vibe"><option>Korean casual</option><option>Feminine</option><option>Coquette</option><option>Minimalist chic</option><option>Streetwear</option><option>Office casual</option><option>Mix nhiều phong cách</option></select></div>
+  <div><label for="style-fit">Độ ôm yêu thích</label><select id="style-fit"><option>Thoải mái</option><option>Vừa vặn</option><option>Ôm dáng</option><option>Oversized</option></select></div>
+  <div><label for="style-occasion">Dịp phối đồ</label><select id="style-occasion"><option>Đi học</option><option>Đi làm</option><option>Đi chơi</option><option>Hẹn hò</option><option>Đi tiệc</option></select></div>
+ </div><button class="secondary" id="save-style" style="width:100%;margin-top:11px">Lưu hồ sơ phong cách ♡</button><p class="hint">Chiều cao/cân nặng chỉ là thông tin tùy chọn để tham khảo độ dài và tỷ lệ trang phục. App không đánh giá cơ thể hay áp đặt một dáng người “chuẩn”.</p></div>
+ <div class="panel"><h3 style="font-size:15px;margin:0 0 8px">02 · Add to my wardrobe</h3><p class="sub">Chụp ảnh hoặc tải ảnh từng món đồ lên.</p><div class="grid2" style="margin-top:12px"><div><label for="closet-name">Tên món đồ</label><input id="closet-name" placeholder="Ví dụ: Áo cardigan kem"></div><div><label for="closet-category">Danh mục</label><select id="closet-category"><option>Áo</option><option>Quần</option><option>Váy</option><option>Đầm</option><option>Áo khoác</option><option>Giày</option><option>Túi</option><option>Phụ kiện</option></select></div><div><label for="closet-color">Màu sắc</label><input id="closet-color" placeholder="Ví dụ: Trắng kem"></div><div><label for="closet-season">Mùa / thời tiết</label><select id="closet-season"><option>Mọi mùa</option><option>Nóng</option><option>Mát</option><option>Lạnh / mưa</option></select></div></div><label for="closet-photo" style="margin-top:10px">Ảnh quần áo</label><input id="closet-photo" type="file" accept="image/*" capture="environment"><button class="primary" id="add-closet-item" style="margin-top:11px">＋ Lưu vào tủ đồ</button><p class="hint">Ảnh được nén trước khi lưu. Để đồng bộ ảnh qua thiết bị khác, dung lượng ảnh vẫn phụ thuộc giới hạn lưu trữ của bản Supabase hiện tại.</p></div>
+ <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="font-size:15px;margin:0">03 · My wardrobe</h3><b id="closet-count" style="font-size:12px;color:#d95e8b">0 món</b></div><div id="closet-list" class="closet-grid" style="margin-top:12px"><p class="note">Tủ đồ đang trống. Thêm món đầu tiên nhé!</p></div></div>
+ <div class="panel"><h3 style="font-size:15px;margin:0 0 8px">04 · Outfit generator ✨</h3><p class="sub">Kitty chọn phối từ những món đồ em đã tải lên.</p><button class="primary" id="generate-outfit" style="margin-top:12px">Gợi ý outfit cho em ♡</button><div id="outfit-result" style="margin-top:12px"><p class="note">Thêm ít nhất một áo và một món phối cùng (quần/váy/đầm) để bắt đầu.</p></div></div>
+ <div class="panel"><h3 style="font-size:15px;margin:0 0 8px">05 · Mannequin fitting room 🎀</h3><p class="sub">Ma nơ canh ảo thay đổi tỷ lệ theo chiều cao, cân nặng và dáng người em chọn — không cần dùng ảnh người thật.</p><div id="tryon-preview" style="margin-top:12px"><div class="style-note">Lưu hồ sơ dáng người rồi tạo một outfit để xem ma nơ canh ảo nhé.</div></div><p class="hint">Đây là mô phỏng tỷ lệ trực quan để tham khảo cách phối đồ, không phải số đo cơ thể chính xác và không thể suy ra size quần áo chỉ từ cân nặng. Muốn chọn size chuẩn, mình vẫn cần số đo vai, ngực, eo, hông và bảng size của thương hiệu.</p></div>
+</section>
+<div class="footer">Made with ♡ for Kitty · Kitty's app v4.0 · Cloud Sync</div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('vi-VN'),todayKey=()=>new Date().toLocaleDateString('en-CA');
@@ -120,7 +139,7 @@ const SUPABASE_URL = 'https://yxuehqgyqeqqlqifdvmj.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_kzSax4-_xRMniY-tZvMkWw_xn_tGUxL';
 const cloudConfigured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_ANON_KEY.includes('PASTE_');
 const supabaseClient = cloudConfigured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-let day=todayKey(),db=safeRead('kitty-days',{}),weights=safeRead('kitty-weights',[]),goal=+(safeRead('kitty-profile',{}).customgoal||0),mode='in',customFoods=safeRead('kitty-custom-foods',[]),trainingHistory=safeRead('kitty-training-history',[]);
+let day=todayKey(),db=safeRead('kitty-days',{}),weights=safeRead('kitty-weights',[]),goal=+(safeRead('kitty-profile',{}).customgoal||0),mode='in',customFoods=safeRead('kitty-custom-foods',[]),trainingHistory=safeRead('kitty-training-history',[]),wardrobe=safeRead('kitty-wardrobe',[]),styleProfile=safeRead('kitty-style-profile',{});
 let cloudUser=null,cloudSaveTimer=null,cloudBusy=false;
 function dayData(){if(!db[day])db[day]={entries:[]};return db[day]}
 function profileSnapshot(){
@@ -137,18 +156,18 @@ function applyProfile(p){
   goal=+$('customgoal').value||0;
   fasting();
 }
-function currentPayload(){return {version:2,days:db,weights,customFoods,trainingHistory,profile:profileSnapshot(),exportedAt:new Date().toISOString()}}
+function currentPayload(){return {version:2,days:db,weights,customFoods,trainingHistory,profile:profileSnapshot(),wardrobe,styleProfile,exportedAt:new Date().toISOString()}}
 function applyPayload(payload){
   if(!payload||typeof payload!=='object')throw new Error('File backup không hợp lệ.');
   if(payload.days&&typeof payload.days==='object')db=payload.days;
   if(Array.isArray(payload.weights))weights=payload.weights;
   if(Array.isArray(payload.customFoods))customFoods=payload.customFoods;
-  if(Array.isArray(payload.trainingHistory))trainingHistory=payload.trainingHistory;
+  if(Array.isArray(payload.trainingHistory))trainingHistory=payload.trainingHistory;if(Array.isArray(payload.wardrobe))wardrobe=payload.wardrobe;if(payload.styleProfile&&typeof payload.styleProfile==='object')styleProfile=payload.styleProfile;
   if(payload.profile)applyProfile(payload.profile);
-  persistLocal();refreshFoodSelect();renderTrainingHistory();renderLoadSuggestion();render();
+  persistLocal();refreshFoodSelect();renderTrainingHistory();renderLoadSuggestion();renderCloset();applyStyleProfile();render();
 }
 function persistLocal(){
-  save('kitty-days',db);save('kitty-weights',weights);save('kitty-profile',profileSnapshot());save('kitty-custom-foods',customFoods);save('kitty-training-history',trainingHistory);
+  save('kitty-days',db);save('kitty-weights',weights);save('kitty-profile',profileSnapshot());save('kitty-custom-foods',customFoods);save('kitty-training-history',trainingHistory);save('kitty-wardrobe',wardrobe);save('kitty-style-profile',styleProfile);
 }
 function setCloudStatus(message){$('cloud-status').textContent=message}
 function persist(){
@@ -171,7 +190,7 @@ async function loadCloudForUser(user){
     const {data,error}=await supabaseClient.from('kitty_user_data').select('data').eq('user_id',user.id).maybeSingle();
     if(error)throw error;
     cloudBusy=true;
-    if(data&&data.data){db=data.data.days||{};weights=Array.isArray(data.data.weights)?data.data.weights:[];customFoods=Array.isArray(data.data.customFoods)?data.data.customFoods:[];trainingHistory=Array.isArray(data.data.trainingHistory)?data.data.trainingHistory:[];applyProfile(data.data.profile);persistLocal();refreshFoodSelect();renderTrainingHistory();renderLoadSuggestion();render();}
+    if(data&&data.data){db=data.data.days||{};weights=Array.isArray(data.data.weights)?data.data.weights:[];customFoods=Array.isArray(data.data.customFoods)?data.data.customFoods:[];trainingHistory=Array.isArray(data.data.trainingHistory)?data.data.trainingHistory:[];wardrobe=Array.isArray(data.data.wardrobe)?data.data.wardrobe:[];styleProfile=data.data.styleProfile||{};applyProfile(data.data.profile);persistLocal();refreshFoodSelect();renderTrainingHistory();renderLoadSuggestion();renderCloset();applyStyleProfile();render();}
     else{
       // First sign-in: migrate this browser's local data to the signed-in account.
       const {error:upsertError}=await supabaseClient.from('kitty_user_data').upsert({user_id:user.id,data:currentPayload(),updated_at:new Date().toISOString()},{onConflict:'user_id'});
@@ -328,5 +347,41 @@ renderMeal();renderTrainingHistory();renderLoadSuggestion();render();fasting();
 ['bweight','bheight','age','sex','weight','height','activity','deficit','customgoal','eatstart','eatend','fast-on'].forEach(id=>{
   const el=$(id);if(el){el.addEventListener('change',()=>{goal=+$('customgoal').value||goal;persist()})}
 });
+
+// Kitty's Closet: wardrobe metadata + compressed item photos are included in cloud JSON backup.
+function readStyleProfile(){return {height:$('style-height').value,weight:$('style-weight').value,shape:$('style-shape').value,vibe:$('style-vibe').value,fit:$('style-fit').value,occasion:$('style-occasion').value}}
+function applyStyleProfile(){if(!styleProfile)return;Object.entries(styleProfile).forEach(([k,v])=>{let el=$('style-'+k);if(el&&v!==undefined)el.value=v})}
+$('save-style').onclick=()=>{styleProfile=readStyleProfile();persist();if(window.lastClosetOutfit)renderMannequin(window.lastClosetOutfit);alert('Đã lưu hồ sơ phong cách Kitty ♡')};
+function renderMannequin(parts){
+ const p=readStyleProfile(),weight=Number(p.weight)||55,height=Number(p.height)||160;
+ const weightScale=Math.max(.88,Math.min(1.25,1+(weight-55)*.006));
+ const heightScale=Math.max(.88,Math.min(1.12,height/160));
+ const shape=p.shape||'Chưa chọn';
+ const shapes={
+  'Đồng hồ cát':{top:1.00,waist:.70,hip:1.08},'Quả lê':{top:.90,waist:.88,hip:1.20},
+  'Quả táo':{top:1.13,waist:1.16,hip:1.00},'Chữ nhật':{top:1.00,waist:.96,hip:1.02},
+  'Tam giác ngược':{top:1.18,waist:.91,hip:.94},'Không chắc':{top:1,waist:.92,hip:1.04}
+ };
+ const m=shapes[shape]||shapes['Không chắc'];
+ const torso=`M ${110-31*m.top*weightScale} 100 Q 110 91 ${110+31*m.top*weightScale} 100 L ${110+22*m.waist*weightScale} 188 Q 110 202 ${110-22*m.waist*weightScale} 188 Z`;
+ const hips=`M ${110-22*m.waist*weightScale} 184 Q 110 174 ${110+22*m.waist*weightScale} 184 L ${110+31*m.hip*weightScale} 260 Q 110 274 ${110-31*m.hip*weightScale} 260 Z`;
+ const svg=`<svg class="mannequin-svg" viewBox="0 0 220 430" role="img" aria-label="Ma nơ canh ảo theo dáng ${shape}"><g fill="#d8b9aa" stroke="#bd9889" stroke-width="1.5"><circle cx="110" cy="42" r="24"/><rect x="99" y="63" width="22" height="27" rx="8"/><path d="${torso}"/><path d="${hips}"/><path d="M ${110-31*m.top*weightScale} 105 Q ${68-9*weightScale} 115 ${65-8*weightScale} 168 L ${70-7*weightScale} 224 Q ${73-6*weightScale} 234 ${80-4*weightScale} 226 L ${83-4*weightScale} 170 L ${110-20*m.waist*weightScale} 145 Z"/><path d="M ${110+31*m.top*weightScale} 105 Q ${152+9*weightScale} 115 ${155+8*weightScale} 168 L ${150+7*weightScale} 224 Q ${147+6*weightScale} 234 ${140+4*weightScale} 226 L ${137+4*weightScale} 170 L ${110+20*m.waist*weightScale} 145 Z"/><path d="M ${110-30*m.hip*weightScale} 255 Q ${110-34*weightScale} 300 ${92-9*weightScale} 365 L ${90-7*weightScale} 410 Q 90 420 102 420 L 108 416 L 112 315 L 116 416 Q 120 423 132 420 Q 137 418 130 408 L ${128+8*weightScale} 365 Q ${110+34*weightScale} 300 ${110+30*m.hip*weightScale} 255 Z"/></g><path d="M86 421h18m12 0h18" stroke="#b58c7c" stroke-width="5" stroke-linecap="round"/></svg>`;
+ const stage=document.createElement('div');stage.className='mannequin-stage';
+ const wrap=document.createElement('div');wrap.className='mannequin-wrap';wrap.innerHTML=svg;wrap.querySelector('svg').style.height=Math.round(270*heightScale)+'px';
+ const copy=document.createElement('div');copy.className='mannequin-copy';copy.innerHTML=`<b>Ma nơ canh của Kitty ♡</b><div>Chiều cao: ${p.height?height+' cm':'chưa nhập'}</div><div>Cân nặng: ${p.weight?weight+' kg':'chưa nhập · tạm lấy tỷ lệ mẫu'}</div><div>Dáng người: ${shape}</div><div>Phong cách: ${p.vibe||'Korean casual'}</div><div>Ưu tiên: ${p.fit||'Thoải mái'}</div><p class="hint">Tỷ lệ được co giãn minh họa dựa trên thông tin em nhập, không phải phép đo vóc dáng thực tế.</p>`;
+ stage.append(wrap,copy);
+ const label=document.createElement('p');label.className='note';label.textContent='Các món trong outfit đang chọn (ảnh sản phẩm được giữ nguyên, chưa được biến dạng để mặc khớp lên ma nơ canh):';
+ const pieces=document.createElement('div');pieces.className='mannequin-pieces';
+ parts.forEach(item=>{const card=document.createElement('div');card.className='mannequin-piece';const img=document.createElement('img');img.src=item.image;img.alt=item.name;const b=document.createElement('b');b.textContent=item.name;card.append(img,b);pieces.append(card)});
+ const preview=$('tryon-preview');preview.innerHTML='';preview.append(stage,label,pieces);
+}
+
+function compressWardrobeImage(file){return new Promise((resolve,reject)=>{let reader=new FileReader();reader.onerror=reject;reader.onload=()=>{let img=new Image();img.onerror=reject;img.onload=()=>{let scale=Math.min(1,600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.72))};img.src=reader.result};reader.readAsDataURL(file)})}
+$('add-closet-item').onclick=async()=>{let file=$('closet-photo').files[0],name=$('closet-name').value.trim();if(!file)return alert('Em chọn ảnh món đồ trước nhé!');if(!file.type.startsWith('image/'))return alert('File cần là ảnh nha.');if(file.size>12*1024*1024)return alert('Ảnh tối đa 12MB nhé.');try{let image=await compressWardrobeImage(file);wardrobe.push({id:Date.now()+Math.random(),name:name||file.name.replace(/\.[^.]+$/,''),category:$('closet-category').value,color:$('closet-color').value.trim(),season:$('closet-season').value,image});persist();renderCloset();$('closet-photo').value='';$('closet-name').value='';$('closet-color').value='';}catch(e){alert('Không đọc được ảnh này. Thử ảnh JPG hoặc PNG nhé.')}};
+function renderCloset(){let box=$('closet-list');if(!box)return;$('closet-count').textContent=wardrobe.length+' món';box.innerHTML='';if(!wardrobe.length){box.innerHTML='<p class="note">Tủ đồ đang trống. Thêm món đầu tiên nhé!</p>';return}wardrobe.forEach((item,i)=>{let card=document.createElement('div');card.className='closet-item';let img=document.createElement('img');img.src=item.image;img.alt=item.name;let b=document.createElement('b');b.textContent=item.name;let sm=document.createElement('small');sm.textContent=[item.category,item.color,item.season].filter(Boolean).join(' · ');let del=document.createElement('button');del.className='delete';del.textContent='Xóa';del.style.fontSize='11px';del.onclick=()=>{if(confirm('Xóa '+item.name+' khỏi tủ đồ?')){wardrobe.splice(i,1);persist();renderCloset()}};card.append(img,b,sm,del);box.append(card)})}
+function pickOne(arr){return arr.length?arr[Math.floor(Math.random()*arr.length)]:null}
+$('generate-outfit').onclick=()=>{let tops=wardrobe.filter(x=>x.category==='Áo'||x.category==='Áo khoác'),bottoms=wardrobe.filter(x=>['Quần','Váy'].includes(x.category)),dresses=wardrobe.filter(x=>x.category==='Đầm'),shoes=wardrobe.filter(x=>x.category==='Giày'),bags=wardrobe.filter(x=>x.category==='Túi'),parts=[];if(dresses.length&&Math.random()<.35)parts=[pickOne(dresses)];else{let top=pickOne(tops.filter(x=>x.category==='Áo'))||pickOne(tops),bottom=pickOne(bottoms);if(top)parts.push(top);if(bottom)parts.push(bottom)}let shoe=pickOne(shoes),bag=pickOne(bags);if(shoe)parts.push(shoe);if(bag)parts.push(bag);if(parts.length<2){$('outfit-result').innerHTML='<p class="note">Em thêm ít nhất một áo và một quần/váy (hoặc một chiếc đầm) để Kitty phối outfit nhé.</p>';return}let profile=readStyleProfile();let result=$('outfit-result');result.innerHTML='';let desc=document.createElement('p');desc.className='style-note';desc.textContent='Gợi ý cho dịp '+(profile.occasion||'đi chơi')+' · vibe '+(profile.vibe||'Korean casual')+' · ưu tiên form '+(profile.fit||'thoải mái')+'. Đây là gợi ý phối từ tủ đồ, em có thể thay món theo sở thích.';let board=document.createElement('div');board.className='outfit-board';parts.forEach(item=>{let wrap=document.createElement('div');wrap.className='outfit-piece';let img=document.createElement('img');img.src=item.image;let b=document.createElement('b');b.textContent=item.name;wrap.append(img,b);board.append(wrap)});let note=document.createElement('p');note.className='hint';note.textContent='Mẹo: thử sơ vin một phần hoặc thêm phụ kiện để tạo điểm nhấn. Chọn trang phục vừa vặn và thoải mái với cơ thể em; cân nặng không quyết định em được mặc gì.';result.append(desc,board,note);window.lastClosetOutfit=parts;renderMannequin(parts)};
+applyStyleProfile();renderCloset();
+
 initCloud();
 </script></body></html>

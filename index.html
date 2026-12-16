@@ -1,31 +1,242 @@
--- Kitty's app: one private JSON document per authenticated user.
--- Run this in Supabase Dashboard > SQL Editor > New query.
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff83ac"><title>Kitty's app ♡</title>
+<style>
+:root{--pink:#ff83ac;--pink2:#ffbdd0;--pinklight:#fff0f5;--blue:#a8d9fa;--bluelight:#edf7ff;--yellow:#ffe18f;--mint:#b8e8cb;--ink:#59434d;--muted:#9c7e8a;--line:#f3dce5;--shadow:0 12px 35px #e9a9bf25}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff8fa,#f5faff 60%,#fffdf4);color:var(--ink);font-family:ui-rounded,"Nunito",system-ui,-apple-system,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;border:0}
+.wrap{max-width:1080px;margin:auto;padding:24px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:17px;background:var(--pink);display:grid;place-items:center;color:white;font-size:25px;box-shadow:0 7px 16px #ff83ac55}.brand h1{font-size:23px;margin:0;color:#e85f91;letter-spacing:-.5px}.brand small{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:800}.pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 13px;color:#c46e8d;font-size:12px;font-weight:800}
+.hero{border-radius:27px;padding:25px 27px;background:linear-gradient(110deg,#ff83ac,#ffacc3 55%,#f9c4d6);color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"♡";position:absolute;font-size:150px;right:35px;top:-35px;opacity:.16}.eyebrow{font-size:10px;font-weight:900;letter-spacing:2px;opacity:.85}.hero h2{font-size:clamp(25px,5vw,36px);margin:9px 0 6px;letter-spacing:-1px}.hero p{margin:0;font-size:14px;opacity:.94}.date{margin-top:18px;font-size:12px;font-weight:700;opacity:.85}
+.tabs{display:flex;gap:9px;margin:20px 0}.tab{flex:1;padding:14px 10px;border-radius:15px;background:#fff;color:#987783;border:1px solid var(--line);font-weight:850;box-shadow:0 4px 15px #e8c8d220}.tab.active{background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:0 7px 17px #ff83ac40}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}.section{display:none}.section.active{display:grid;gap:15px}.section-title{margin:0;font-size:20px;color:#d95e8b}.sub{font-size:13px;color:var(--muted);margin:5px 0 0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+label{display:block;font-size:12px;font-weight:800;color:#997987;margin-bottom:7px}input,select{width:100%;padding:12px 13px;border:1px solid #f0dce4;background:#fffafd;border-radius:12px;color:var(--ink);outline:none}input:focus,select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ff83ac20}
+.primary{width:100%;padding:13px 16px;border-radius:13px;background:var(--pink);color:white;font-weight:900;box-shadow:0 6px 14px #ff83ac35}.primary:hover{filter:brightness(.97)}.secondary{padding:11px 14px;border-radius:12px;background:#edf7ff;color:#528cb7;font-weight:850}.result{text-align:center;background:linear-gradient(145deg,#fff0f5,#fff9fb)}.big{font-size:48px;font-weight:950;color:#e85f91;line-height:1.2;margin:10px 0}.status{display:inline-block;padding:7px 12px;border-radius:99px;background:#ffe1eb;color:#bd527d;font-size:12px;font-weight:900}.note{font-size:12px;color:var(--muted);line-height:1.55;margin:12px 0 0}.ranges{display:grid;gap:10px}.range{display:flex;justify-content:space-between;font-size:13px}.range span:last-child{color:var(--muted);font-weight:700}
+.metric{padding:14px 12px;background:#fff6f9;border-radius:16px;min-width:0}.metric:nth-child(2){background:#f0f8ff}.metric:nth-child(3){background:#fff9e9}.metric strong{display:block;font-size:clamp(19px,4vw,26px);margin:5px 0 0;overflow-wrap:anywhere}.metric small{font-size:11px;font-weight:850;color:var(--muted)}.metric em{font-size:10px;color:var(--muted);font-style:normal}
+.bar{height:10px;border-radius:99px;background:#f5e9ee;overflow:hidden}.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--pink),#ffb9cf);border-radius:99px;transition:width .3s}.bar.blue>div{background:linear-gradient(90deg,#9ed3f4,#b7e3ff)}
+.mode{display:flex;gap:8px}.mode button{flex:1;padding:11px;border-radius:12px;background:#f7f3f6;color:#987783;font-size:13px;font-weight:850}.mode button.active{background:#ffdfeb;color:#d65383}.mode button.active.out{background:#e4f3ff;color:#4d8bb8}
+.entry{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff8fa;padding:11px 12px;border-radius:13px}.entry small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.entry strong{font-size:13px}.delete{background:transparent;color:#c18b9e;font-size:20px;padding:2px 7px}
+.toggleline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#fff7fa;border-radius:14px}.switch{appearance:none;width:44px;height:25px;background:#eadde3;border-radius:99px;position:relative;cursor:pointer;flex:none;padding:0}.switch:checked{background:var(--pink)}.switch:after{content:"";position:absolute;width:19px;height:19px;border-radius:50%;background:#fff;left:3px;top:3px;transition:.2s}.switch:checked:after{left:22px}
+.timer{background:linear-gradient(130deg,#edf7ff,#f8fbff);border-radius:18px;padding:17px;text-align:center}.timer-num{font-size:clamp(30px,7vw,42px);font-weight:950;color:#5998c4;letter-spacing:1px;font-variant-numeric:tabular-nums}.macro{padding:11px;border-radius:13px;background:#f8f7ff}.macro b{display:block;font-size:18px;margin-top:4px}.macro small{font-size:10px;color:var(--muted);font-weight:800}
+.footer{text-align:center;color:#bd98a7;font-size:11px;padding:20px 0 0}
+@media(max-width:650px){.wrap{padding:17px 13px 35px}.hero{padding:22px}.panel{padding:16px}.tabs{gap:7px}.tab{font-size:12px;padding:12px 5px}.grid3{gap:7px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:11px 8px}.pill{display:none}}
 
-create table if not exists public.kitty_user_data (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  data jsonb not null default '{}'::jsonb,
-  updated_at timestamptz not null default now()
-);
+.builder-list{display:grid;gap:8px;margin-top:12px}.builder-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#fff7fa;border-radius:12px;font-size:12px}.builder-item small{display:block;color:var(--muted);margin-top:3px}.builder-total{padding:13px;background:#fff0f5;border-radius:14px;margin-top:12px}.builder-total strong{color:#df6793}.fast-result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.fast-result .metric{background:#f0f8ff}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
 
-alter table public.kitty_user_data enable row level security;
+#account-panel{background:linear-gradient(120deg,#fff,#fff6fa)}#cloud-status{min-height:18px}#google-login,#google-logout{white-space:nowrap}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">♡</div><div><h1>Kitty's app</h1><small>YOUR LITTLE BODY CARE DIARY</small></div></div><div class="pill">made with love ✿</div></header>
+<section class="panel" id="account-panel" style="margin:0 0 16px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div>
+      <b style="font-size:14px;color:#d95e8b">Kitty Cloud Sync ♡</b>
+      <div id="cloud-status" class="note" style="margin:4px 0 0">Đăng nhập Google để đồng bộ dữ liệu giữa các thiết bị.</div>
+    </div>
+    <button class="secondary" id="google-login">Continue with Google</button>
+    <button class="secondary" id="google-logout" hidden>Đăng xuất</button>
+  </div>
+  <div id="backup-tools" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+    <button class="secondary" id="export-backup">↓ Sao lưu dữ liệu (.json)</button>
+    <button class="secondary" id="import-backup">↑ Khôi phục dữ liệu</button>
+    <input id="backup-file" type="file" accept="application/json,.json" hidden>
+  </div>
+  <p class="note">Dữ liệu được lưu trên thiết bị và đồng bộ lên tài khoản Google sau khi em đăng nhập. Hãy xuất file sao lưu định kỳ để có thêm bản dự phòng.</p>
+</section>
 
-drop policy if exists "Users can read their own Kitty data" on public.kitty_user_data;
-create policy "Users can read their own Kitty data"
-on public.kitty_user_data for select
-to authenticated
-using (auth.uid() = user_id);
+<section class="hero"><div class="eyebrow">A LITTLE LOVE FOR YOURSELF</div><h2>Hi, Kitty! ♡</h2><p>Chăm sóc bản thân từng chút một, mỗi ngày đều là tiến bộ.</p><div class="date" id="today"></div></section>
+<nav class="tabs"><button class="tab active" data-tab="bmi">♡ BMI Calculator</button><button class="tab" data-tab="cal">✿ Calorie & Fasting</button></nav>
+<section class="section active" id="bmi">
+<div><h3 class="section-title">BMI Calculator ♡</h3><p class="sub">Tìm hiểu chỉ số khối cơ thể của em.</p></div>
+<div class="panel"><div class="grid2"><div><label for="bweight">Cân nặng (kg)</label><input id="bweight" type="number" min="1" max="500" placeholder="Ví dụ: 73"></div><div><label for="bheight">Chiều cao (cm)</label><input id="bheight" type="number" min="50" max="250" placeholder="Ví dụ: 165"></div></div><button class="primary" id="bcalc" style="margin-top:15px">Calculate BMI →</button></div>
+<div class="panel result" id="bresult" aria-live="polite"><div class="eyebrow" style="color:#c27c96">YOUR BMI RESULT</div><div class="big">--</div><span class="status">Chờ dữ liệu của em ♡</span><p class="note">Nhập chiều cao và cân nặng để xem kết quả.</p></div>
+<div class="panel"><h3 style="font-size:15px;margin:0 0 14px">Phân loại BMI · người trưởng thành châu Á</h3><div class="ranges"><div class="range"><b>Thiếu cân</b><span>&lt; 18.5</span></div><div class="range"><b>Bình thường</b><span>18.5 – 22.9</span></div><div class="range"><b>Thừa cân</b><span>23 – 24.9</span></div><div class="range"><b>Béo phì độ I</b><span>25 – 29.9</span></div><div class="range"><b>Béo phì độ II</b><span>≥ 30</span></div></div><p class="note">BMI là chỉ số sàng lọc, không phản ánh đầy đủ thành phần cơ thể và không thay thế chẩn đoán y tế.</p></div>
+</section>
+<section class="section" id="cal">
+<div><h3 class="section-title">Calorie & Fasting Tracker ✿</h3><p class="sub">Theo dõi calo, macros và nhịp ăn 16:8.</p></div>
+<div class="panel"><h3 style="font-size:15px;margin:0 0 14px">01 · Your body & calorie target</h3><div class="grid2">
+<div><label for="age">Tuổi</label><input id="age" type="number" min="18" max="100" placeholder="Tuổi"></div><div><label for="sex">Giới tính sinh học</label><select id="sex"><option value="female">Nữ</option><option value="male">Nam</option></select></div>
+<div><label for="weight">Cân nặng (kg)</label><input id="weight" type="number" min="1" max="500" placeholder="kg"></div><div><label for="height">Chiều cao (cm)</label><input id="height" type="number" min="50" max="250" placeholder="cm"></div></div>
+<div style="margin-top:13px"><label for="activity">Mức độ hoạt động</label><select id="activity"><option value="1.2">Ít vận động</option><option value="1.375">Vận động nhẹ (1–3 ngày/tuần)</option><option value="1.55">Vận động vừa (3–5 ngày/tuần)</option><option value="1.725">Vận động nhiều (6–7 ngày/tuần)</option><option value="1.9">Vận động rất nhiều</option></select></div>
+<div class="grid2" style="margin-top:13px"><div><label for="deficit">Mức thâm hụt</label><select id="deficit"><option value="0.10">Nhẹ · 10%</option><option value="0.15" selected>Vừa phải · 15%</option></select></div><div><label for="customgoal">Mục tiêu calo (có thể chỉnh)</label><input id="customgoal" type="number" min="1" placeholder="Tự tính từ TDEE"></div></div>
+<button class="primary" id="calcgoal" style="margin-top:14px">Calculate my calorie target →</button><div id="goalbox" hidden style="margin-top:14px;background:#fff3f7;padding:14px;border-radius:14px" aria-live="polite"></div>
+<p class="note">Mức thâm hụt mặc định 15% chỉ là điểm bắt đầu tham khảo. Không áp dụng mục tiêu giảm cân nếu em dưới 18 tuổi, đang mang thai/cho con bú, có tiền sử rối loạn ăn uống hoặc tình trạng sức khỏe cần tư vấn chuyên môn.</p></div>
+<div class="panel"><div class="toggleline"><div><b style="font-size:14px">Calorie deficit mode</b><div class="note" style="margin:3px 0 0">Theo dõi mục tiêu năng lượng mỗi ngày</div></div><input class="switch" id="deficit-on" type="checkbox" checked aria-label="Bật chế độ thâm hụt calo"></div>
+<div class="toggleline" style="margin-top:9px"><div><b style="font-size:14px">Intermittent fasting 16:8</b><div class="note" style="margin:3px 0 0">Cửa sổ ăn 12:00–20:00 · nhịn 20:00–12:00</div></div><input class="switch" id="fast-on" type="checkbox" checked aria-label="Bật chế độ nhịn ăn gián đoạn"></div></div>
+<div class="panel"><h3 style="font-size:15px;margin:0 0 8px">02 · Meal timing tracker ♡</h3><p class="sub" style="margin-bottom:13px">Nhập giờ em thực sự bắt đầu ăn bữa đầu tiên và kết thúc bữa cuối cùng trong ngày. App sẽ tự tính thời gian ăn và thời gian nhịn ước tính.</p><div class="grid2"><div><label for="eatstart">Giờ bắt đầu ăn bữa đầu</label><input id="eatstart" type="time" value="12:00"></div><div><label for="eatend">Giờ kết thúc bữa cuối</label><input id="eatend" type="time" value="20:00"></div></div>
+<button class="secondary" id="calcfast" style="width:100%;margin-top:12px">Calculate my eating & fasting time →</button>
+<div class="fast-result"><div class="metric"><small>ĂN TRONG NGÀY</small><strong id="eating-duration">8 giờ</strong><em>Thời gian từ bữa đầu đến bữa cuối</em></div><div class="metric"><small>NHỊN ƯỚC TÍNH</small><strong id="fasting-duration">16 giờ</strong><em>Đến giờ bắt đầu ăn ngày hôm sau</em></div></div>
+<div class="timer" style="margin-top:12px"><div id="faststatus" style="font-size:12px;font-weight:900;color:#5998c4">YOUR DAILY FASTING SUMMARY</div><div class="timer-num" id="fasttimer">16:00</div><div id="fastcaption" class="note" style="margin:3px 0 0">Thời gian nhịn ước tính trong chu kỳ 24 giờ</div></div><p class="note">Cách tính: thời gian ăn = giờ kết thúc − giờ bắt đầu; thời gian nhịn ước tính = 24 giờ − thời gian ăn. Đây là khoảng thời gian tính theo mốc em nhập, không xác nhận việc em đã nhịn thực tế. Em có thể điều chỉnh giờ mỗi ngày.</p></div>
+<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:13px"><h3 style="font-size:15px;margin:0">03 · Today's nutrition</h3><small id="logdate" style="color:var(--muted)"></small></div>
+<div class="grid3"><div class="metric"><small>IN · NẠP</small><strong id="tin">0</strong><em>kcal</em></div><div class="metric"><small>OUT · TẬP</small><strong id="tout">0</strong><em>kcal</em></div><div class="metric"><small>NET · RÒNG</small><strong id="tnet">0</strong><em>kcal</em></div></div>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:16px 0 8px"><b>Đã nạp / mục tiêu</b><span id="progresslabel">Chưa đặt mục tiêu</span></div><div class="bar"><div id="progress"></div></div>
+<div class="grid3" style="margin-top:13px"><div class="macro"><small>PROTEIN</small><b id="protein-total">0 g</b></div><div class="macro"><small>CARBS</small><b id="carb-total">0 g</b></div><div class="macro"><small>FAT</small><b id="fat-total">0 g</b></div></div>
+<p class="note">NET = IN − OUT vận động được ghi nhận. TDEE đã bao gồm hoạt động thường ngày nên không cộng TDEE lần nữa vào OUT.</p></div>
+<div class="panel"><h3 style="font-size:15px;margin:0 0 13px">04 · Food & exercise calculator</h3><div class="mode"><button class="active" id="foodmode">＋ Food · IN</button><button id="outmode">＋ Exercise · OUT</button></div>
+<div id="food-builder" style="margin-top:14px">
+<div class="grid2"><div><label for="ingredient">Chọn nguyên liệu / thực phẩm</label><select id="ingredient"></select></div><div><label for="ingredient-grams">Khối lượng (gram)</label><input id="ingredient-grams" type="number" min="1" max="3000" value="100"></div></div>
+<button class="secondary" id="add-ingredient" style="width:100%;margin-top:10px">＋ Thêm nguyên liệu vào khẩu phần</button>
+<div id="meal-ingredients" class="builder-list"><p class="note">Chưa có nguyên liệu. Chọn thực phẩm và nhập số gram nhé.</p></div>
+<div class="builder-total"><div style="font-size:11px;font-weight:900;color:#bd7895">TỔNG KHẨU PHẦN ƯỚC TÍNH</div><strong id="meal-kcal" style="font-size:25px">0 kcal</strong><div class="note" id="meal-macros">Protein 0 g · Carbs 0 g · Fat 0 g</div></div>
+<div style="margin-top:12px"><label for="meal-name">Tên bữa ăn (không bắt buộc)</label><input id="meal-name" placeholder="Ví dụ: Bữa trưa"></div>
+<div style="margin-top:10px"><label for="entrytime">Giờ ăn</label><input id="entrytime" type="time"></div>
+<button class="primary" id="save-meal" style="margin-top:12px">Save meal to today's diary +</button>
+<p class="hint">Giá trị dinh dưỡng là ước tính trên 100 g từ danh mục thực phẩm mẫu. Cách chế biến, nhãn hàng, phần ăn thực tế và dầu/sốt thêm vào có thể làm thay đổi calo; hãy thêm riêng các nguyên liệu đó để kết quả sát hơn.</p>
+</div>
+<div id="exercise-builder" style="margin-top:14px;display:none">
+<div class="grid2"><div><label for="exercise">Chọn bài tập</label><select id="exercise"></select></div><div><label for="exercise-minutes">Thời lượng (phút)</label><input id="exercise-minutes" type="number" min="1" max="600" value="30"></div></div>
+<div style="margin-top:12px"><label for="exercise-weight">Cân nặng hiện tại (kg)</label><input id="exercise-weight" type="number" min="1" max="500" placeholder="Nhập cân nặng để ước tính"></div>
+<div class="builder-total" style="margin-top:12px"><div style="font-size:11px;font-weight:900;color:#bd7895">CALO TIÊU HAO ƯỚC TÍNH</div><strong id="exercise-kcal" style="font-size:25px">— kcal</strong><div class="note" id="exercise-detail">Chọn bài tập, thời lượng và cân nặng.</div></div>
+<div style="margin-top:12px"><label for="exercise-time">Giờ tập</label><input id="exercise-time" type="time"></div>
+<button class="primary" id="save-exercise" style="margin-top:12px">Save exercise to today's diary +</button>
+<p class="hint">Ước tính dựa trên MET và cân nặng: kcal ≈ MET × 3,5 × kg ÷ 200 × phút. Mức tiêu hao thực tế thay đổi theo cường độ, thể lực và cách thực hiện.</p>
+</div>
+<div id="entries" style="display:grid;gap:8px;margin-top:14px"><p class="note" style="text-align:center">Chưa có dữ liệu hôm nay.</p></div><button id="clear" style="background:none;color:#bd8299;text-decoration:underline;font-size:11px;margin-top:13px">Xóa nhật ký hôm nay</button></div>
+<div class="panel"><h3 style="font-size:15px;margin:0 0 13px">05 · Weight diary ♡</h3><div class="grid2"><div><label for="weigh-date">Ngày</label><input id="weigh-date" type="date"></div><div><label for="weigh-value">Cân nặng (kg)</label><input id="weigh-value" type="number" min="1" max="500" step=".1" placeholder="kg"></div></div><button class="secondary" id="addweight" style="width:100%;margin-top:12px">Save weight +</button><div id="weights" style="display:grid;gap:8px;margin-top:13px"><p class="note">Chưa có lịch sử cân nặng.</p></div></div>
+</section><div class="footer">Made with ♡ for Kitty · Kitty's app v3.0 · Cloud Sync</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('vi-VN'),todayKey=()=>new Date().toLocaleDateString('en-CA');
+const safeRead=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+// Supabase project settings: replace these two values after creating the free project.
+const SUPABASE_URL = 'https://yxuehqgyqeqqlqifdvmj.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_kzSax4-_xRMniY-tZvMkWw_xn_tGUxL';
+const cloudConfigured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_ANON_KEY.includes('PASTE_');
+const supabaseClient = cloudConfigured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let day=todayKey(),db=safeRead('kitty-days',{}),weights=safeRead('kitty-weights',[]),goal=+(safeRead('kitty-profile',{}).customgoal||0),mode='in';
+let cloudUser=null,cloudSaveTimer=null,cloudBusy=false;
+function dayData(){if(!db[day])db[day]={entries:[],water:0};return db[day]}
+function profileSnapshot(){
+  const ids=['bweight','bheight','age','sex','weight','height','activity','deficit','customgoal'];
+  const p={};ids.forEach(id=>{const el=$(id);if(el)p[id]=el.value});
+  const fast={eatstart:$('eatstart').value,eatend:$('eatend').value,fastOn:$('fast-on').checked};
+  return {fields:p,fast};
+}
+function applyProfile(p){
+  if(!p)return;
+  const fields=p.fields||p;
+  Object.entries(fields).forEach(([id,value])=>{const el=$(id);if(el && value!==undefined)el.value=value});
+  if(p.fast){if(p.fast.eatstart)$('eatstart').value=p.fast.eatstart;if(p.fast.eatend)$('eatend').value=p.fast.eatend;if(typeof p.fast.fastOn==='boolean')$('fast-on').checked=p.fast.fastOn}
+  goal=+$('customgoal').value||0;
+  fasting();
+}
+function currentPayload(){return {version:1,days:db,weights,profile:profileSnapshot(),exportedAt:new Date().toISOString()}}
+function applyPayload(payload){
+  if(!payload||typeof payload!=='object')throw new Error('File backup không hợp lệ.');
+  if(payload.days&&typeof payload.days==='object')db=payload.days;
+  if(Array.isArray(payload.weights))weights=payload.weights;
+  if(payload.profile)applyProfile(payload.profile);
+  persistLocal();render();
+}
+function persistLocal(){
+  save('kitty-days',db);save('kitty-weights',weights);save('kitty-profile',profileSnapshot());
+}
+function setCloudStatus(message){$('cloud-status').textContent=message}
+function persist(){
+  persistLocal();
+  if(!supabaseClient||!cloudUser||cloudBusy)return;
+  clearTimeout(cloudSaveTimer);
+  cloudSaveTimer=setTimeout(async()=>{
+    try{
+      setCloudStatus('Đang đồng bộ dữ liệu lên cloud…');
+      const {error}=await supabaseClient.from('kitty_user_data').upsert({user_id:cloudUser.id,data:currentPayload(),updated_at:new Date().toISOString()},{onConflict:'user_id'});
+      if(error)throw error;
+      setCloudStatus('Đã đồng bộ · '+(cloudUser.email||'Google account'));
+    }catch(err){setCloudStatus('Chưa đồng bộ được: '+(err.message||'Lỗi kết nối')+'. Dữ liệu vẫn còn trên thiết bị.')}
+  },650);
+}
+async function loadCloudForUser(user){
+  cloudUser=user;$('google-login').hidden=true;$('google-logout').hidden=false;
+  setCloudStatus('Đang tải dữ liệu cloud…');
+  try{
+    const {data,error}=await supabaseClient.from('kitty_user_data').select('data').eq('user_id',user.id).maybeSingle();
+    if(error)throw error;
+    cloudBusy=true;
+    if(data&&data.data){db=data.data.days||{};weights=Array.isArray(data.data.weights)?data.data.weights:[];applyProfile(data.data.profile);persistLocal();render();}
+    else{
+      // First sign-in: migrate this browser's local data to the signed-in account.
+      const {error:upsertError}=await supabaseClient.from('kitty_user_data').upsert({user_id:user.id,data:currentPayload(),updated_at:new Date().toISOString()},{onConflict:'user_id'});
+      if(upsertError)throw upsertError;
+    }
+    cloudBusy=false;
+    setCloudStatus('Đã đồng bộ · '+(user.email||'Google account'));
+  }catch(err){cloudBusy=false;setCloudStatus('Lỗi tải cloud: '+(err.message||'Không xác định'))}
+}
+async function initCloud(){
+  if(!supabaseClient){setCloudStatus('Chưa cấu hình Supabase. Dữ liệu hiện vẫn lưu trên trình duyệt; cần thêm Project URL và Publishable/anon key.');$('google-login').disabled=true;return}
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  if(session?.user)await loadCloudForUser(session.user);
+  supabaseClient.auth.onAuthStateChange(async(event,session)=>{
+    if(event==='SIGNED_IN'&&session?.user)await loadCloudForUser(session.user);
+    if(event==='SIGNED_OUT'){cloudUser=null;$('google-login').hidden=false;$('google-logout').hidden=true;setCloudStatus('Đã đăng xuất. Dữ liệu cục bộ vẫn còn trên thiết bị.')}
+  });
+}
+$('google-login').onclick=async()=>{
+  if(!supabaseClient)return alert('Supabase chưa được cấu hình. Hãy thêm Project URL và Publishable/anon key trước nhé.');
+  const {error}=await supabaseClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin}});
+  if(error)alert('Không thể đăng nhập Google: '+error.message);
+};
+$('google-logout').onclick=async()=>{if(supabaseClient){const {error}=await supabaseClient.auth.signOut();if(error)alert(error.message)}};
+$('export-backup').onclick=()=>{
+  const blob=new Blob([JSON.stringify(currentPayload(),null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='kitty-app-backup-'+todayKey()+'.json';a.click();URL.revokeObjectURL(url);
+};
+$('import-backup').onclick=()=>$('backup-file').click();
+$('backup-file').onchange=async e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  try{const payload=JSON.parse(await file.text());if(!confirm('Khôi phục sẽ thay thế dữ liệu hiện tại trên thiết bị và đồng bộ lên cloud nếu đã đăng nhập. Tiếp tục?'))return;applyPayload(payload);persist();alert('Đã khôi phục dữ liệu Kitty ♡')}
+  catch(err){alert('Không đọc được file backup: '+err.message)}
+  e.target.value='';
+};
+$('today').textContent=new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('logdate').textContent=new Date().toLocaleDateString('vi-VN');$('weigh-date').value=day;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));});
+$('bcalc').onclick=()=>{let w=+$('bweight').value,h=+$('bheight').value;if(!(w>0&&w<=500&&h>=50&&h<=250))return alert('Em nhập cân nặng và chiều cao hợp lệ nhé!');let bmi=w/(h/100)**2,[name,desc]=bmi<18.5?['Thiếu cân','Chú ý dinh dưỡng và sức khỏe nhé.']:bmi<23?['Bình thường','Chỉ số trong khoảng tham chiếu bình thường.']:bmi<25?['Thừa cân','Có thể xem lại thói quen vận động và ăn uống.']:bmi<30?['Béo phì độ I','Nên đánh giá thêm các yếu tố sức khỏe.']:['Béo phì độ II','Có thể trao đổi với chuyên gia y tế.'];$('bresult').innerHTML=`<div class="eyebrow" style="color:#c27c96">YOUR BMI RESULT</div><div class="big">${bmi.toFixed(1)}</div><span class="status">${name}</span><p class="note">${desc}</p><p class="note">BMI = cân nặng / chiều cao²</p>`;};
+$('calcgoal').onclick=()=>{let age=+$('age').value,w=+$('weight').value,h=+$('height').value;if(!(age>=18&&age<=100&&w>0&&w<=500&&h>=50&&h<=250))return alert('Nhập tuổi từ 18 trở lên, cân nặng và chiều cao hợp lệ nhé!');let bmr=10*w+6.25*h-5*age+($('sex').value==='male'?5:-161),tdee=bmr*+$('activity').value,def=+$('deficit').value;goal=Math.round(tdee*(1-def));$('customgoal').value=goal;$('goalbox').hidden=false;$('goalbox').innerHTML=`<small style="color:#ad7890;font-weight:800">ESTIMATED DAILY ENERGY</small><div style="font-size:25px;font-weight:900;color:#df6793;margin:5px 0">${fmt(tdee)} kcal TDEE</div><div style="font-weight:800">${fmt(goal)} kcal target · ${Math.round(def*100)}% deficit</div><small style="color:#997987">BMR: ${fmt(bmr)} kcal · Estimated maintenance: ${fmt(tdee)} kcal</small><p class="note">Đây là ước tính ban đầu, không phải chỉ định dinh dưỡng. Điều chỉnh theo sức khỏe, cảm giác đói/no và xu hướng cân nặng qua vài tuần.</p>`;render();};
+$('customgoal').addEventListener('change',()=>{goal=Math.max(0,+$('customgoal').value||0);render()});
 
-drop policy if exists "Users can insert their own Kitty data" on public.kitty_user_data;
-create policy "Users can insert their own Kitty data"
-on public.kitty_user_data for insert
-to authenticated
-with check (auth.uid() = user_id);
+const foods=[
+{name:'Cơm trắng chín',k:130,p:2.7,c:28.2,f:0.3},{name:'Ức gà chín, bỏ da',k:165,p:31,c:0,f:3.6},
+{name:'Trứng gà',k:143,p:12.6,c:0.7,f:9.5},{name:'Thịt heo nạc chín',k:195,p:29,c:0,f:8},
+{name:'Cá hồi chín',k:206,p:22,c:0,f:12},{name:'Đậu hũ',k:76,p:8,c:1.9,f:4.8},
+{name:'Bông cải xanh',k:34,p:2.8,c:6.6,f:0.4},{name:'Rau muống',k:19,p:2.6,c:3.1,f:0.2},
+{name:'Chuối',k:89,p:1.1,c:22.8,f:0.3},{name:'Táo',k:52,p:0.3,c:13.8,f:0.2},
+{name:'Khoai lang luộc',k:86,p:1.6,c:20.1,f:0.1},{name:'Yến mạch khô',k:389,p:16.9,c:66.3,f:6.9},
+{name:'Sữa tươi không đường',k:61,p:3.2,c:4.8,f:3.3},{name:'Sữa chua không đường',k:61,p:3.5,c:4.7,f:3.3},
+{name:'Bánh mì trắng',k:265,p:9,c:49,f:3.2},{name:'Bơ quả',k:160,p:2,c:8.5,f:14.7},
+{name:'Dầu ăn',k:884,p:0,c:0,f:100},{name:'Đậu phộng',k:567,p:25.8,c:16.1,f:49.2},
+{name:'Tôm chín',k:99,p:24,c:0.2,f:0.3},{name:'Thịt bò nạc chín',k:217,p:26,c:0,f:12}
+];
+const exercises=[
+{name:'Đi bộ nhẹ',met:2.8},{name:'Đi bộ nhanh',met:4.3},{name:'Chạy bộ nhẹ',met:7.0},{name:'Chạy bộ nhanh',met:9.8},
+{name:'Đạp xe vừa',met:6.8},{name:'Nhảy dây',met:11.8},{name:'Tập gym / tạ vừa',met:3.5},{name:'Tập gym cường độ cao',met:6.0},
+{name:'Yoga nhẹ',met:2.5},{name:'Nhảy / dance workout',met:5.5},{name:'Cầu lông',met:5.5},{name:'Bơi vừa',met:6.0},
+{name:'Leo cầu thang',met:8.8},{name:'Pilates',met:3.0},{name:'Aerobic',met:6.5}
+];
+let mealIngredients=[];
+function populateSelect(id,items){$(id).innerHTML='';items.forEach((x,i)=>{let o=document.createElement('option');o.value=i;o.textContent=x.name;$(id).append(o)})}
+populateSelect('ingredient',foods);populateSelect('exercise',exercises);
+function mealTotals(){return mealIngredients.reduce((a,x)=>({k:a.k+x.k,p:a.p+x.p,c:a.c+x.c,f:a.f+x.f}),{k:0,p:0,c:0,f:0})}
+function renderMeal(){let list=$('meal-ingredients');list.innerHTML='';if(!mealIngredients.length){list.innerHTML='<p class="note">Chưa có nguyên liệu. Chọn thực phẩm và nhập số gram nhé.</p>'}mealIngredients.forEach((x,i)=>{let row=document.createElement('div');row.className='builder-item';let info=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small'),right=document.createElement('div'),del=document.createElement('button');b.textContent=x.name+' · '+x.grams+' g';sm.textContent=`${fmt(x.k)} kcal · P ${x.p.toFixed(1)}g / C ${x.c.toFixed(1)}g / F ${x.f.toFixed(1)}g`;info.append(b,sm);right.style.display='flex';right.style.alignItems='center';let kcal=document.createElement('b');kcal.textContent=fmt(x.k)+' kcal';del.className='delete';del.textContent='×';del.onclick=()=>{mealIngredients.splice(i,1);renderMeal()};right.append(kcal,del);row.append(info,right);list.append(row)});let t=mealTotals();$('meal-kcal').textContent=fmt(t.k)+' kcal';$('meal-macros').textContent=`Protein ${t.p.toFixed(1)} g · Carbs ${t.c.toFixed(1)} g · Fat ${t.f.toFixed(1)} g`}
+$('add-ingredient').onclick=()=>{let f=foods[+$('ingredient').value],g=+$('ingredient-grams').value;if(!(g>0&&g<=3000))return alert('Nhập khối lượng từ 1 đến 3000 gram nhé!');mealIngredients.push({name:f.name,grams:g,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100});renderMeal()};
+$('save-meal').onclick=()=>{if(!mealIngredients.length)return alert('Em thêm ít nhất một nguyên liệu trước nha!');let t=mealTotals(),name=$('meal-name').value.trim()||'Bữa ăn';dayData().entries.push({name,k:t.k,mode:'in',time:$('entrytime').value||new Date().toTimeString().slice(0,5),p:t.p,c:t.c,f:t.f,ingredients:mealIngredients.map(x=>({...x}))});mealIngredients=[];$('meal-name').value='';renderMeal();persist();render()};
+function exerciseEstimate(){let ex=exercises[+$('exercise').value],mins=+$('exercise-minutes').value,w=+$('exercise-weight').value;if(!(mins>0&&mins<=600&&w>0&&w<=500)){$('exercise-kcal').textContent='— kcal';$('exercise-detail').textContent='Nhập thời lượng và cân nặng để tính.';return 0}let kcal=ex.met*3.5*w/200*mins;$('exercise-kcal').textContent=fmt(kcal)+' kcal';$('exercise-detail').textContent=`${ex.name} · MET ${ex.met} · ${mins} phút · ${w} kg`;return kcal}
+['exercise','exercise-minutes','exercise-weight'].forEach(id=>$(id).addEventListener('input',exerciseEstimate));
+$('save-exercise').onclick=()=>{let kcal=exerciseEstimate(),ex=exercises[+$('exercise').value],mins=+$('exercise-minutes').value;if(!kcal)return alert('Nhập cân nặng và thời lượng hợp lệ trước nha!');dayData().entries.push({name:ex.name+' ('+mins+' phút)',k:kcal,mode:'out',time:$('exercise-time').value||new Date().toTimeString().slice(0,5),p:0,c:0,f:0});persist();render()};
+function setmode(m){mode=m;$('foodmode').classList.toggle('active',m==='in');$('outmode').classList.toggle('active',m==='out');$('outmode').classList.toggle('out',m==='out');$('food-builder').style.display=m==='in'?'block':'none';$('exercise-builder').style.display=m==='out'?'block':'none'}
+$('foodmode').onclick=()=>setmode('in');$('outmode').onclick=()=>setmode('out');
+function render(){let d=dayData(),ins=d.entries.filter(e=>e.mode==='in').reduce((s,e)=>s+e.k,0),outs=d.entries.filter(e=>e.mode==='out').reduce((s,e)=>s+e.k,0),p=d.entries.reduce((s,e)=>s+(e.p||0),0),c=d.entries.reduce((s,e)=>s+(e.c||0),0),f=d.entries.reduce((s,e)=>s+(e.f||0),0);$('tin').textContent=fmt(ins);$('tout').textContent=fmt(outs);$('tnet').textContent=fmt(ins-outs);$('protein-total').textContent=fmt(p)+' g';$('carb-total').textContent=fmt(c)+' g';$('fat-total').textContent=fmt(f)+' g';let target=$('deficit-on').checked?(goal||+$('customgoal').value):0;$('progresslabel').textContent=target?`${fmt(ins)} / ${fmt(target)} kcal`:'Chưa đặt mục tiêu';$('progress').style.width=target?Math.min(100,ins/target*100)+'%':'0%';$('entries').innerHTML='';if(!d.entries.length)$('entries').innerHTML='<p class="note" style="text-align:center">Chưa có dữ liệu hôm nay.</p>';d.entries.forEach((e,i)=>{let row=document.createElement('div');row.className='entry';let info=document.createElement('div'),name=document.createElement('strong'),meta=document.createElement('small'),right=document.createElement('div'),val=document.createElement('b'),del=document.createElement('button');name.textContent=e.name;meta.textContent=(e.mode==='in'?'Food · IN':'Exercise · OUT')+' · '+(e.time||'');if(e.mode==='in')meta.textContent+=` · P ${e.p||0}g / C ${e.c||0}g / F ${e.f||0}g`;info.append(name,meta);val.textContent=(e.mode==='in'?'+':'−')+fmt(e.k)+' kcal';val.style.fontSize='12px';del.className='delete';del.textContent='×';del.setAttribute('aria-label','Xóa mục');del.onclick=()=>{d.entries.splice(i,1);persist();render()};right.style.display='flex';right.style.alignItems='center';right.append(val,del);row.append(info,right);$('entries').append(row)});$('weights').innerHTML='';if(!weights.length)$('weights').innerHTML='<p class="note">Chưa có lịch sử cân nặng.</p>';[...weights].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).forEach((v)=>{let row=document.createElement('div');row.className='entry';let a=document.createElement('strong'),b=document.createElement('small'),del=document.createElement('button');a.textContent=v.kg.toFixed(1)+' kg';b.textContent=v.date;del.className='delete';del.textContent='×';del.onclick=()=>{weights=weights.filter(x=>x!==v);persist();render()};row.append(a,b,del);$('weights').append(row)});}
+$('addweight').onclick=()=>{let date=$('weigh-date').value,kg=+$('weigh-value').value;if(!date||!(kg>0&&kg<=500))return alert('Nhập ngày và cân nặng hợp lệ nhé!');weights=weights.filter(x=>x.date!==date);weights.push({date,kg});persist();$('weigh-value').value='';render()};
+$('clear').onclick=()=>{if(confirm('Xóa nhật ký calo hôm nay?')){db[day]={entries:[],water:0};persist();render()}};
+$('deficit-on').onchange=render;
 
-drop policy if exists "Users can update their own Kitty data" on public.kitty_user_data;
-create policy "Users can update their own Kitty data"
-on public.kitty_user_data for update
-to authenticated
-using (auth.uid() = user_id)
-with check (auth.uid() = user_id);
-
-grant select, insert, update on public.kitty_user_data to authenticated;
+function minutesFromTime(v){if(!v||!v.includes(':'))return null;let [h,m]=v.split(':').map(Number);return h*60+m}
+function fasting(){if(!$('fast-on').checked){$('faststatus').textContent='FASTING TRACKER PAUSED';$('fasttimer').textContent='♡';$('fastcaption').textContent='Em đã tắt theo dõi thời gian ăn.';return}let a=minutesFromTime($('eatstart').value),b=minutesFromTime($('eatend').value);if(a===null||b===null||a===b){$('faststatus').textContent='PLEASE ENTER BOTH MEAL TIMES';$('fasttimer').textContent='--:--';$('fastcaption').textContent='Hai mốc giờ cần khác nhau để tính khoảng ăn.';return}let eating=(b-a+1440)%1440,fast=1440-eating,eh=Math.floor(eating/60),em=eating%60,fh=Math.floor(fast/60),fm=fast%60;$('eating-duration').textContent=`${eh} giờ ${em} phút`;$('fasting-duration').textContent=`${fh} giờ ${fm} phút`;$('faststatus').textContent=fast>=960?'FASTING WINDOW · 16H OR MORE':`DAILY FASTING SUMMARY · ${fh}H ${fm}M`;$('fasttimer').textContent=`${String(fh).padStart(2,'0')}:${String(fm).padStart(2,'0')}`;$('fastcaption').textContent=`Em đã nhập cửa sổ ăn ${eh} giờ ${em} phút; thời gian nhịn ước tính là ${fh} giờ ${fm} phút.`}
+$('calcfast').onclick=fasting;$('eatstart').onchange=fasting;$('eatend').onchange=fasting;$('fast-on').onchange=fasting;
+setmode('in');
+applyProfile(safeRead('kitty-profile',{}));
+renderMeal();render();fasting();
+['bweight','bheight','age','sex','weight','height','activity','deficit','customgoal','eatstart','eatend','fast-on'].forEach(id=>{
+  const el=$(id);if(el){el.addEventListener('change',()=>{goal=+$('customgoal').value||goal;persist()})}
+});
+initCloud();
+</script></body></html>

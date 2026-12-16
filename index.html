@@ -223,7 +223,8 @@ const foods=[
 {name:'Sữa tươi không đường',k:61,p:3.2,c:4.8,f:3.3},{name:'Sữa chua không đường',k:61,p:3.5,c:4.7,f:3.3},
 {name:'Bánh mì trắng',k:265,p:9,c:49,f:3.2},{name:'Bơ quả',k:160,p:2,c:8.5,f:14.7},
 {name:'Dầu ăn',k:884,p:0,c:0,f:100},{name:'Đậu phộng',k:567,p:25.8,c:16.1,f:49.2},
-{name:'Tôm chín',k:99,p:24,c:0.2,f:0.3},{name:'Thịt bò nạc chín',k:217,p:26,c:0,f:12}
+{name:'Tôm chín',k:99,p:24,c:0.2,f:0.3},{name:'Thịt bò nạc chín',k:217,p:26,c:0,f:12},
+{name:'Sườn kho (đã chế biến)',k:220,p:18,c:6,f:13},{name:'Canh rau lang',k:20,p:1.2,c:2.8,f:0.4}
 ];
 const exercises=[
 {name:'Đi bộ nhẹ',met:2.8,muscle:'Tim mạch',equipment:'Không cần dụng cụ',sets:1,reps:'20–30 phút',rest:'—',guide:'Đi với tốc độ thoải mái, giữ thân người thẳng và bước chân tự nhiên.',category:'Cardio'},
@@ -268,7 +269,9 @@ const portionPresets={
  'Dầu ăn':[['1/2 muỗng cà phê',2.5],['1 muỗng cà phê',5],['1 muỗng canh',14]],
  'Đậu phộng':[['1 muỗng canh',10],['1 nắm nhỏ',30],['1 nắm đầy',50]],
  'Tôm chín':[['5 con vừa',50],['1 phần nhỏ',100],['1 phần lớn',150]],
- 'Thịt bò nạc chín':[['1/2 lòng bàn tay',50],['1 lòng bàn tay',100],['1 phần',150]]
+ 'Thịt bò nạc chín':[['1/2 lòng bàn tay',50],['1 lòng bàn tay',100],['1 phần',150]],
+ 'Sườn kho (đã chế biến)':[['2 miếng nhỏ',100],['1 phần vừa · 3–4 miếng',150],['1 phần lớn',220]],
+ 'Canh rau lang':[['1/2 chén',100],['1 chén vừa',200],['1 tô lớn',300]]
 };
 function portionsFor(food){
  return portionPresets[food.name]||[['1/2 khẩu phần',50],['1 khẩu phần vừa',100],['1 khẩu phần lớn',150]];

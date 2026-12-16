@@ -6,7 +6,7 @@
 <style>
 :root{--pink:#ff83ac;--pink2:#ffbdd0;--pinklight:#fff0f5;--blue:#a8d9fa;--bluelight:#edf7ff;--yellow:#ffe18f;--mint:#b8e8cb;--ink:#59434d;--muted:#9c7e8a;--line:#f3dce5;--shadow:0 12px 35px #e9a9bf25}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff8fa,#f5faff 60%,#fffdf4);color:var(--ink);font-family:ui-rounded,"Nunito",system-ui,-apple-system,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;border:0}
-.wrap{max-width:1080px;margin:auto;padding:24px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border-radius:18px;object-fit:cover;box-shadow:0 7px 16px #ff83ac55;border:2px solid #fff}.brand h1{font-size:23px;margin:0;color:#e85f91;letter-spacing:-.5px}.brand small{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:800}.pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 13px;color:#c46e8d;font-size:12px;font-weight:800}
+.wrap{max-width:1080px;margin:auto;padding:24px 18px 50px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:58px;height:58px;border-radius:18px;object-fit:contain;background:transparent;box-shadow:0 5px 14px #ff83ac30;border:0;display:block}.brand h1{font-size:23px;margin:0;color:#e85f91;letter-spacing:-.5px}.brand small{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:800}.pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 13px;color:#c46e8d;font-size:12px;font-weight:800}
 .hero{border-radius:27px;padding:25px 27px;background:linear-gradient(110deg,#ff83ac,#ffacc3 55%,#f9c4d6);color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"♡";position:absolute;font-size:150px;right:35px;top:-35px;opacity:.16}.eyebrow{font-size:10px;font-weight:900;letter-spacing:2px;opacity:.85}.hero h2{font-size:clamp(25px,5vw,36px);margin:9px 0 6px;letter-spacing:-1px}.hero p{margin:0;font-size:14px;opacity:.94}.date{margin-top:18px;font-size:12px;font-weight:700;opacity:.85}
 .tabs{display:flex;gap:9px;margin:20px 0}.tab{flex:1;padding:14px 10px;border-radius:15px;background:#fff;color:#987783;border:1px solid var(--line);font-weight:850;box-shadow:0 4px 15px #e8c8d220}.tab.active{background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:0 7px 17px #ff83ac40}
 .panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}.section{display:none}.section.active{display:grid;gap:15px}.section-title{margin:0;font-size:20px;color:#d95e8b}.sub{font-size:13px;color:var(--muted);margin:5px 0 0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
@@ -76,14 +76,15 @@ label{display:block;font-size:12px;font-weight:800;color:#997987;margin-bottom:7
 <p class="note">NET = IN − OUT vận động được ghi nhận. TDEE đã bao gồm hoạt động thường ngày nên không cộng TDEE lần nữa vào OUT.</p></div>
 <div class="panel"><h3 style="font-size:15px;margin:0 0 13px">04 · Food & exercise calculator</h3><div class="mode"><button class="active" id="foodmode">＋ Food · IN</button><button id="outmode">＋ Exercise · OUT</button></div>
 <div id="food-builder" style="margin-top:14px">
-<div class="grid2"><div><label for="ingredient">Chọn nguyên liệu / thực phẩm</label><select id="ingredient"></select></div><div><label for="ingredient-grams">Khối lượng (gram)</label><input id="ingredient-grams" type="number" min="1" max="3000" value="100"></div></div>
-<button class="secondary" id="add-ingredient" style="width:100%;margin-top:10px">＋ Thêm nguyên liệu vào khẩu phần</button>
-<div id="meal-ingredients" class="builder-list"><p class="note">Chưa có nguyên liệu. Chọn thực phẩm và nhập số gram nhé.</p></div>
+<div class="grid2"><div><label for="ingredient">Chọn nguyên liệu / thực phẩm</label><select id="ingredient"></select></div><div><label for="portion">Chọn khẩu phần</label><select id="portion"></select></div></div>
+<div class="grid2" style="margin-top:10px"><div><label for="portion-quantity">Số lượng khẩu phần</label><input id="portion-quantity" type="number" min="0.25" max="20" step="0.25" value="1"></div><div><label>Khối lượng ước tính</label><div class="metric" style="padding:12px"><strong id="portion-grams" style="font-size:20px">150 g</strong><em id="portion-description">Theo khẩu phần tiêu chuẩn</em></div></div></div>
+<button class="secondary" id="add-ingredient" style="width:100%;margin-top:10px">＋ Thêm khẩu phần vào bữa ăn</button>
+<div id="meal-ingredients" class="builder-list"><p class="note">Chưa có nguyên liệu. Chọn món và khẩu phần, Kitty sẽ ước tính khối lượng giúp em.</p></div>
 <div class="builder-total"><div style="font-size:11px;font-weight:900;color:#bd7895">TỔNG KHẨU PHẦN ƯỚC TÍNH</div><strong id="meal-kcal" style="font-size:25px">0 kcal</strong><div class="note" id="meal-macros">Protein 0 g · Carbs 0 g · Fat 0 g</div></div>
 <div style="margin-top:12px"><label for="meal-name">Tên bữa ăn (không bắt buộc)</label><input id="meal-name" placeholder="Ví dụ: Bữa trưa"></div>
 <div style="margin-top:10px"><label for="entrytime">Giờ ăn</label><input id="entrytime" type="time"></div>
 <button class="primary" id="save-meal" style="margin-top:12px">Save meal to today's diary +</button>
-<p class="hint">Giá trị dinh dưỡng là ước tính trên 100 g từ danh mục thực phẩm mẫu. Cách chế biến, nhãn hàng, phần ăn thực tế và dầu/sốt thêm vào có thể làm thay đổi calo; hãy thêm riêng các nguyên liệu đó để kết quả sát hơn.</p>
+<p class="hint">Khẩu phần và khối lượng là ước tính theo kích thước phổ biến (bát, quả, lát, muỗng...). Lượng calo/macros được tính tự động từ khối lượng ước tính; món chế biến, dầu và sốt có thể làm thay đổi kết quả. Em có thể chỉnh số lượng khẩu phần cho sát thực tế.</p>
 <details style="margin-top:12px"><summary style="cursor:pointer;color:#c46e8d;font-weight:850;font-size:13px">＋ Thêm nguyên liệu của riêng em</summary><div class="grid2" style="margin-top:12px"><div><label for="newfood-name">Tên nguyên liệu</label><input id="newfood-name" placeholder="Ví dụ: Cá basa"></div><div><label for="newfood-kcal">Kcal / 100g</label><input id="newfood-kcal" type="number" min="0" step=".1" placeholder="Ví dụ: 120"></div><div><label for="newfood-p">Protein / 100g</label><input id="newfood-p" type="number" min="0" step=".1" value="0"></div><div><label for="newfood-c">Carbs / 100g</label><input id="newfood-c" type="number" min="0" step=".1" value="0"></div><div><label for="newfood-f">Fat / 100g</label><input id="newfood-f" type="number" min="0" step=".1" value="0"></div></div><button class="secondary" id="save-custom-food" style="width:100%;margin-top:10px">Lưu nguyên liệu vào danh sách</button><p class="hint">Nhập giá trị dinh dưỡng theo nhãn sản phẩm hoặc nguồn đáng tin cậy. Sau khi lưu, nguyên liệu sẽ có thể chọn lại ở các bữa sau.</p></details>
 </div>
 <div id="exercise-builder" style="margin-top:14px;display:none">
@@ -246,11 +247,54 @@ const exercises=[
 {name:'Plank',met:3.0,muscle:'Core',equipment:'Thảm',sets:3,reps:'20–40 giây',rest:'45–60 giây',guide:'Chống khuỷu dưới vai, siết bụng và mông, giữ đầu–lưng–hông thành một đường thẳng.',category:'Core'},
 {name:'Bơi vừa',met:6.0,muscle:'Toàn thân · tim mạch',equipment:'Hồ bơi',sets:1,reps:'15–30 phút',rest:'nghỉ theo sức',guide:'Chọn kiểu bơi phù hợp, giữ nhịp thở ổn định và không tập một mình nếu chưa bơi vững.',category:'Cardio'}
 ];
+
+const portionPresets={
+ 'Cơm trắng chín':[['1/2 bát cơm',75],['1 bát cơm vừa',150],['1 bát đầy',200]],
+ 'Ức gà chín, bỏ da':[['1/2 lòng bàn tay',50],['1 lòng bàn tay',100],['1 miếng lớn',150]],
+ 'Trứng gà':[['1 quả nhỏ',45],['1 quả vừa',50],['1 quả lớn',60]],
+ 'Thịt heo nạc chín':[['1/2 lòng bàn tay',50],['1 lòng bàn tay',100],['1 phần',150]],
+ 'Cá hồi chín':[['1/2 miếng phi lê',60],['1 miếng phi lê',120],['1 miếng lớn',180]],
+ 'Đậu hũ':[['1/2 miếng',50],['1 miếng vừa',100],['2 miếng',200]],
+ 'Bông cải xanh':[['1/2 chén',45],['1 chén',90],['1 đĩa nhỏ',150]],
+ 'Rau muống':[['1/2 chén rau',40],['1 chén rau',80],['1 đĩa rau',150]],
+ 'Chuối':[['1/2 quả',60],['1 quả vừa',120],['1 quả lớn',150]],
+ 'Táo':[['1/2 quả',90],['1 quả vừa',180],['1 quả lớn',220]],
+ 'Khoai lang luộc':[['1/2 củ',65],['1 củ vừa',130],['1 củ lớn',200]],
+ 'Yến mạch khô':[['1/4 cup',20],['1/2 cup',40],['1 cup',80]],
+ 'Sữa tươi không đường':[['1/2 ly',100],['1 ly',200],['1 hộp 250 ml',250]],
+ 'Sữa chua không đường':[['1/2 hũ',50],['1 hũ',100],['1 hũ lớn',170]],
+ 'Bánh mì trắng':[['1/2 lát',15],['1 lát',30],['1 ổ nhỏ',60]],
+ 'Bơ quả':[['1/4 quả',38],['1/2 quả',75],['1 quả vừa',150]],
+ 'Dầu ăn':[['1/2 muỗng cà phê',2.5],['1 muỗng cà phê',5],['1 muỗng canh',14]],
+ 'Đậu phộng':[['1 muỗng canh',10],['1 nắm nhỏ',30],['1 nắm đầy',50]],
+ 'Tôm chín':[['5 con vừa',50],['1 phần nhỏ',100],['1 phần lớn',150]],
+ 'Thịt bò nạc chín':[['1/2 lòng bàn tay',50],['1 lòng bàn tay',100],['1 phần',150]]
+};
+function portionsFor(food){
+ return portionPresets[food.name]||[['1/2 khẩu phần',50],['1 khẩu phần vừa',100],['1 khẩu phần lớn',150]];
+}
+function updatePortionOptions(){
+ const food=allFoods()[+$('ingredient').value]||allFoods()[0];
+ const presets=food?portionsFor(food):[['1 khẩu phần',100]];
+ $('portion').innerHTML='';
+ presets.forEach((x,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=x[0]+' · '+x[1]+' g';$('portion').append(o)});
+ updatePortionEstimate();
+}
+function updatePortionEstimate(){
+ const food=allFoods()[+$('ingredient').value],preset=portionsFor(food||{name:''})[+$('portion').value]||['1 khẩu phần',100];
+ const quantity=Math.max(.25,Math.min(20,+$('portion-quantity').value||1));
+ const grams=preset[1]*quantity;
+ $('portion-grams').textContent=(Number.isInteger(grams)?grams:grams.toFixed(1))+' g';
+ $('portion-description').textContent=preset[0]+' × '+quantity;
+ return grams;
+}
+
 let mealIngredients=[];
 function populateSelect(id,items){$(id).innerHTML='';items.forEach((x,i)=>{let o=document.createElement('option');o.value=i;o.textContent=x.name;$(id).append(o)})}
 function allFoods(){return [...foods,...customFoods]}
 function refreshFoodSelect(){populateSelect('ingredient',allFoods())}
-refreshFoodSelect();populateSelect('exercise',exercises);
+refreshFoodSelect();populateSelect('exercise',exercises);updatePortionOptions();
+$('ingredient').addEventListener('change',updatePortionOptions);$('portion').addEventListener('change',updatePortionEstimate);$('portion-quantity').addEventListener('input',updatePortionEstimate);
 function selectedExercise(){return exercises[+$('exercise').value]||exercises[0]}
 function renderExerciseGuide(){let ex=selectedExercise();$('exercise-guide').innerHTML=`<b>${ex.name}</b> · ${ex.category}<br><span>Nhóm cơ: ${ex.muscle} · Dụng cụ: ${ex.equipment}</span><br><span>Gợi ý: ${ex.sets} sets × ${ex.reps} reps · Nghỉ ${ex.rest}</span><br>${ex.guide}`;renderLoadSuggestion()}
 function renderGymLibrary(){let box=$('gym-library');box.innerHTML='';exercises.filter(x=>['Upper','Lower','Core'].includes(x.category)).forEach(ex=>{let card=document.createElement('div');card.className='gym-card';let b=document.createElement('b'),sm=document.createElement('small'),btn=document.createElement('button');b.textContent=ex.name;sm.textContent=ex.muscle+' · '+ex.sets+' × '+ex.reps+' · '+ex.equipment;btn.className='secondary';btn.style.marginTop='8px';btn.style.width='100%';btn.textContent='Chọn bài này';btn.onclick=()=>{document.querySelector('[data-tab="cal"]').click();$('outmode').click();$('exercise').value=String(exercises.indexOf(ex));renderExerciseGuide();exerciseEstimate();window.scrollTo({top:0,behavior:'smooth'})};card.append(b,sm,btn);box.append(card)})}
@@ -258,9 +302,9 @@ function renderLoadSuggestion(){let ex=selectedExercise(),last=[...trainingHisto
 function renderTrainingHistory(){let box=$('training-history');if(!box)return;box.innerHTML='';let items=trainingHistory.slice(-12).reverse();if(!items.length){box.innerHTML='<p class="note">Chưa có buổi tập được lưu.</p>';return}items.forEach(x=>{let row=document.createElement('div');row.className='entry';let a=document.createElement('div'),b=document.createElement('strong'),sm=document.createElement('small'),v=document.createElement('b');b.textContent=x.name;sm.textContent=`${x.date} · ${x.sets} × ${x.reps} · ${x.load} kg`;v.textContent=fmt(x.kcal)+' kcal';a.append(b,sm);row.append(a,v);box.append(row)})}
 renderGymLibrary();renderExerciseGuide();renderTrainingHistory();
 function mealTotals(){return mealIngredients.reduce((a,x)=>({k:a.k+x.k,p:a.p+x.p,c:a.c+x.c,f:a.f+x.f}),{k:0,p:0,c:0,f:0})}
-function renderMeal(){let list=$('meal-ingredients');list.innerHTML='';if(!mealIngredients.length){list.innerHTML='<p class="note">Chưa có nguyên liệu. Chọn thực phẩm và nhập số gram nhé.</p>'}mealIngredients.forEach((x,i)=>{let row=document.createElement('div');row.className='builder-item';let info=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small'),right=document.createElement('div'),del=document.createElement('button');b.textContent=x.name+' · '+x.grams+' g';sm.textContent=`${fmt(x.k)} kcal · P ${x.p.toFixed(1)}g / C ${x.c.toFixed(1)}g / F ${x.f.toFixed(1)}g`;info.append(b,sm);right.style.display='flex';right.style.alignItems='center';let kcal=document.createElement('b');kcal.textContent=fmt(x.k)+' kcal';del.className='delete';del.textContent='×';del.onclick=()=>{mealIngredients.splice(i,1);renderMeal()};right.append(kcal,del);row.append(info,right);list.append(row)});let t=mealTotals();$('meal-kcal').textContent=fmt(t.k)+' kcal';$('meal-macros').textContent=`Protein ${t.p.toFixed(1)} g · Carbs ${t.c.toFixed(1)} g · Fat ${t.f.toFixed(1)} g`}
-$('add-ingredient').onclick=()=>{let f=allFoods()[+$('ingredient').value],g=+$('ingredient-grams').value;if(!f||!(g>0&&g<=3000))return alert('Chọn nguyên liệu và nhập khối lượng từ 1 đến 3000 gram nhé!');mealIngredients.push({name:f.name,grams:g,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100});renderMeal()};
-$('save-custom-food').onclick=()=>{let name=$('newfood-name').value.trim(),k=+$('newfood-kcal').value,p=+$('newfood-p').value||0,c=+$('newfood-c').value||0,f=+$('newfood-f').value||0;if(!name||!Number.isFinite(k)||k<0)return alert('Nhập tên và kcal/100g hợp lệ nhé!');if(allFoods().some(x=>x.name.toLowerCase()===name.toLowerCase()))return alert('Nguyên liệu này đã có trong danh sách rồi.');customFoods.push({name,k,p,c,f});persist();refreshFoodSelect();$('ingredient').value=String(allFoods().length-1);$('newfood-name').value='';$('newfood-kcal').value='';alert('Đã lưu nguyên liệu riêng ♡')};
+function renderMeal(){let list=$('meal-ingredients');list.innerHTML='';if(!mealIngredients.length){list.innerHTML='<p class="note">Chưa có nguyên liệu. Chọn món và khẩu phần, Kitty sẽ ước tính khối lượng giúp em.</p>'}mealIngredients.forEach((x,i)=>{let row=document.createElement('div');row.className='builder-item';let info=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small'),right=document.createElement('div'),del=document.createElement('button');b.textContent=x.name+' · '+(x.portion?x.portion+' · ':'')+x.grams+' g';sm.textContent=`${fmt(x.k)} kcal · P ${x.p.toFixed(1)}g / C ${x.c.toFixed(1)}g / F ${x.f.toFixed(1)}g`;info.append(b,sm);right.style.display='flex';right.style.alignItems='center';let kcal=document.createElement('b');kcal.textContent=fmt(x.k)+' kcal';del.className='delete';del.textContent='×';del.onclick=()=>{mealIngredients.splice(i,1);renderMeal()};right.append(kcal,del);row.append(info,right);list.append(row)});let t=mealTotals();$('meal-kcal').textContent=fmt(t.k)+' kcal';$('meal-macros').textContent=`Protein ${t.p.toFixed(1)} g · Carbs ${t.c.toFixed(1)} g · Fat ${t.f.toFixed(1)} g`}
+$('add-ingredient').onclick=()=>{let f=allFoods()[+$('ingredient').value],g=updatePortionEstimate();if(!f||!(g>0&&g<=3000))return alert('Chọn thực phẩm và khẩu phần hợp lệ nhé!');mealIngredients.push({name:f.name,portion:$('portion').selectedOptions[0]?.textContent||'Khẩu phần',grams:g,k:f.k*g/100,p:f.p*g/100,c:f.c*g/100,f:f.f*g/100});renderMeal()};
+$('save-custom-food').onclick=()=>{let name=$('newfood-name').value.trim(),k=+$('newfood-kcal').value,p=+$('newfood-p').value||0,c=+$('newfood-c').value||0,f=+$('newfood-f').value||0;if(!name||!Number.isFinite(k)||k<0)return alert('Nhập tên và kcal/100g hợp lệ nhé!');if(allFoods().some(x=>x.name.toLowerCase()===name.toLowerCase()))return alert('Nguyên liệu này đã có trong danh sách rồi.');customFoods.push({name,k,p,c,f});persist();refreshFoodSelect();$('ingredient').value=String(allFoods().length-1);updatePortionOptions();$('newfood-name').value='';$('newfood-kcal').value='';alert('Đã lưu nguyên liệu riêng ♡')};
 $('save-meal').onclick=()=>{if(!mealIngredients.length)return alert('Em thêm ít nhất một nguyên liệu trước nha!');let t=mealTotals(),name=$('meal-name').value.trim()||'Bữa ăn';dayData().entries.push({name,k:t.k,mode:'in',time:$('entrytime').value||new Date().toTimeString().slice(0,5),p:t.p,c:t.c,f:t.f,ingredients:mealIngredients.map(x=>({...x}))});mealIngredients=[];$('meal-name').value='';renderMeal();persist();render()};
 function exerciseEstimate(){let ex=selectedExercise(),mins=+$('exercise-minutes').value,w=+$('exercise-weight').value;if(!(mins>0&&mins<=600&&w>0&&w<=500)){$('exercise-kcal').textContent='— kcal';$('exercise-detail').textContent='Nhập thời lượng và cân nặng để tính.';return 0}let kcal=ex.met*3.5*w/200*mins;$('exercise-kcal').textContent=fmt(kcal)+' kcal';$('exercise-detail').textContent=`${ex.name} · MET ${ex.met} · ${mins} phút · ${w} kg`;return kcal}
 ['exercise','exercise-minutes','exercise-weight','exercise-sets','exercise-reps','exercise-load'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='exercise')renderExerciseGuide();exerciseEstimate()}));$('exercise').addEventListener('change',renderExerciseGuide);

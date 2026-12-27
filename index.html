@@ -439,7 +439,9 @@ function renderMannequin(parts){
 }
 async function removeWardrobeBackground(file, onProgress){
  const mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
- const blob=await mod.default(file,{
+ const removeBg=mod.removeBackground||mod.default;
+ if(typeof removeBg!=='function')throw new Error('Không tìm thấy hàm removeBackground trong thư viện AI.');
+ const blob=await removeBg(file,{
    model:'isnet_quint8',
    device:'cpu',
    output:{format:'image/png',quality:.9},

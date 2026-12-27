@@ -2,7 +2,9 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ff83ac"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kitty's app"><link rel="apple-touch-icon" href="kitty-icon.png"><link rel="icon" type="image/png" href="kitty-icon.png"><link rel="manifest" href="manifest.webmanifest"><title>Kitty's app ♡</title>
+<meta name="theme-color" content="#ff83ac"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kitty's app"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5.8">
+<link rel="icon" type="image/png" sizes="512x512" href="/kitty-icon.png?v=5.8">
+<link rel="manifest" href="/manifest.webmanifest?v=5.8"><title>Kitty's app ♡</title>
 <style>
 :root{--pink:#ff83ac;--pink2:#ffbdd0;--pinklight:#fff0f5;--blue:#a8d9fa;--bluelight:#edf7ff;--yellow:#ffe18f;--mint:#b8e8cb;--ink:#59434d;--muted:#9c7e8a;--line:#f3dce5;--shadow:0 12px 35px #e9a9bf25}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff8fa,#f5faff 60%,#fffdf4);color:var(--ink);font-family:ui-rounded,"Nunito",system-ui,-apple-system,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;border:0}
@@ -131,7 +133,15 @@ label{display:block;font-size:12px;font-weight:800;color:#997987;margin-bottom:7
  </div><button class="secondary" id="save-style" style="width:100%;margin-top:11px">Lưu hồ sơ phong cách ♡</button><p class="hint">Chiều cao/cân nặng chỉ là thông tin tùy chọn để tham khảo độ dài và tỷ lệ trang phục. App không đánh giá cơ thể hay áp đặt một dáng người “chuẩn”.</p></div>
  <div class="panel"><h3 style="font-size:15px;margin:0 0 8px">02 · Add to my wardrobe</h3><p class="sub">Chụp ảnh hoặc tải ảnh từng món đồ lên.</p><div class="grid2" style="margin-top:12px"><div><label for="closet-name">Tên món đồ</label><input id="closet-name" placeholder="Ví dụ: Áo cardigan kem"></div><div><label for="closet-category">Danh mục</label><select id="closet-category"><option>Áo</option><option>Quần</option><option>Váy</option><option>Đầm</option><option>Áo khoác</option><option>Giày</option><option>Túi</option><option>Phụ kiện</option></select></div><div><label for="closet-color">Màu sắc</label><input id="closet-color" placeholder="Ví dụ: Trắng kem"></div><div><label for="closet-season">Mùa / thời tiết</label><select id="closet-season"><option>Mọi mùa</option><option>Nóng</option><option>Mát</option><option>Lạnh / mưa</option></select></div></div><label for="closet-photo" style="margin-top:10px">Ảnh quần áo</label><input id="closet-photo" type="file" accept="image/*" capture="environment"><p class="hint">Có thể tách nền tự động sau khi thêm ảnh để dùng ảnh quần áo trong phòng thử đồ.</p><button class="primary" id="add-closet-item" style="margin-top:11px">＋ Lưu vào tủ đồ</button><p class="hint">Ảnh được nén trước khi lưu. Để đồng bộ ảnh qua thiết bị khác, dung lượng ảnh vẫn phụ thuộc giới hạn lưu trữ của bản Supabase hiện tại.</p></div>
  <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="font-size:15px;margin:0">03 · My wardrobe</h3><b id="closet-count" style="font-size:12px;color:#d95e8b">0 món</b></div><div id="closet-list" class="closet-grid" style="margin-top:12px"><p class="note">Tủ đồ đang trống. Thêm món đầu tiên nhé!</p></div></div>
- <div class="panel"><h3 style="font-size:15px;margin:0 0 8px">04 · Outfit generator ✨</h3><p class="sub">Kitty chọn phối từ những món đồ em đã tải lên.</p><button class="primary" id="generate-outfit" style="margin-top:12px">Gợi ý outfit cho em ♡</button><div id="outfit-result" style="margin-top:12px"><p class="note">Thêm ít nhất một áo và một món phối cùng (quần/váy/đầm) để bắt đầu.</p></div></div>
+ <div class="panel"><h3 style="font-size:15px;margin:0 0 8px">04 · Outfit generator ✨</h3><p class="sub">Chọn mùa hoặc chọn một món đồ làm điểm bắt đầu. Kitty sẽ gợi ý nhiều cách phối từ chính tủ đồ của em để em thử từng bộ trên ma-nơ-canh.</p>
+ <div class="grid2" style="margin-top:12px">
+  <div><label for="outfit-mode">Cách gợi ý</label><select id="outfit-mode"><option value="season">Theo mùa / thời tiết</option><option value="item">Từ một món đồ em chọn</option></select></div>
+  <div><label for="outfit-season">Mùa / thời tiết</label><select id="outfit-season"><option value="Mọi mùa">Mọi mùa</option><option value="Nóng">Nóng</option><option value="Mát">Mát</option><option value="Lạnh / mưa">Lạnh / mưa</option></select></div>
+  <div id="outfit-base-wrap" style="display:none;grid-column:1/-1"><label for="outfit-base-item">Chọn món làm điểm bắt đầu</label><select id="outfit-base-item"><option value="">-- Chọn món đồ --</option></select></div>
+  <div><label for="outfit-count">Số bộ muốn gợi ý</label><select id="outfit-count"><option value="3">3 bộ</option><option value="5" selected>5 bộ</option><option value="8">8 bộ</option></select></div>
+ </div>
+ <button class="primary" id="generate-outfit" style="margin-top:12px">Tạo nhiều outfit cho em ♡</button>
+ <div id="outfit-result" style="margin-top:12px"><p class="note">Chọn mùa hoặc một món đồ, Kitty sẽ tạo nhiều outfit để em thử.</p></div></div>
  <div class="panel"><h3 style="font-size:15px;margin:0 0 8px">05 · Mannequin fitting room 🎀</h3><p class="sub">Ma nơ canh ảo thay đổi tỷ lệ theo chiều cao, cân nặng và dáng người em chọn — không cần dùng ảnh người thật.</p><div id="tryon-preview" style="margin-top:12px"><div class="style-note">Lưu hồ sơ dáng người rồi tạo một outfit để xem ma nơ canh ảo nhé.</div></div><p class="hint">Đây là mô phỏng tỷ lệ trực quan để tham khảo cách phối đồ, không phải số đo cơ thể chính xác và không thể suy ra size quần áo chỉ từ cân nặng. Muốn chọn size chuẩn, mình vẫn cần số đo vai, ngực, eo, hông và bảng size của thương hiệu.</p></div>
 </section>
 <section class="section" id="places">
@@ -427,9 +437,14 @@ function renderMannequin(parts){
  outfitBtn.onclick=()=>{if(!overlayParts.length){alert('Em hãy tách nền ít nhất một món áo/quần trước nhé!')}else{renderMannequin(parts)}};
  controls.append(bodyBtn,outfitBtn);preview.append(controls,stage,label,pieces);
 }
-async function removeWardrobeBackground(file){
- const mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');
- const blob=await mod.default(file,{output:{format:'image/png',quality:.85}});
+async function removeWardrobeBackground(file, onProgress){
+ const mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+ const blob=await mod.default(file,{
+   model:'isnet_quint8',
+   device:'cpu',
+   output:{format:'image/png',quality:.9},
+   progress:(key,current,total)=>{if(onProgress)onProgress(key,current,total)}
+ });
  return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)});
 }
 function compressWardrobeImage(file){return new Promise((resolve,reject)=>{let reader=new FileReader();reader.onerror=reject;reader.onload=()=>{let img=new Image();img.onerror=reject;img.onload=()=>{let scale=Math.min(1,600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.72))};img.src=reader.result};reader.readAsDataURL(file)})}
@@ -437,13 +452,78 @@ $('add-closet-item').onclick=async()=>{let file=$('closet-photo').files[0],name=
 
 async function cutoutClosetItem(id){
  const item=wardrobe.find(x=>String(x.id)===String(id));if(!item)return;
- try{const response=await fetch(item.image);const blob=await response.blob();const file=new File([blob],(item.name||'clothing')+'.jpg',{type:blob.type||'image/jpeg'});item.image=await removeWardrobeBackground(file);item.backgroundRemoved=true;persist();renderCloset();if(window.lastClosetOutfit)renderMannequin(window.lastClosetOutfit);alert('Đã tách nền món đồ ♡')}
- catch(e){alert('Chưa tách nền được. Kiểm tra kết nối mạng rồi thử lại nhé!')}
+ const buttons=[...document.querySelectorAll('.closet-item button')];
+ const cutButton=buttons.find(b=>b.textContent.includes('Tách nền')||b.textContent.includes('Đang xử lý'));
+ if(cutButton){cutButton.disabled=true;cutButton.textContent='Đang tải công cụ…'}
+ try{
+   const response=await fetch(item.image);
+   if(!response.ok)throw new Error('Không đọc được ảnh trong tủ đồ.');
+   const blob=await response.blob();
+   if(cutButton)cutButton.textContent='Đang tách nền…';
+   const result=await removeWardrobeBackground(blob,(key,current,total)=>{
+     if(cutButton&&total)cutButton.textContent='Đang xử lý '+Math.round(current/total*100)+'%';
+   });
+   item.image=result;item.backgroundRemoved=true;persist();renderCloset();
+   if(window.lastClosetOutfit)renderMannequin(window.lastClosetOutfit);
+   alert('Đã tách nền món đồ ♡');
+ }catch(e){
+   console.error('Kitty background removal error:',e);
+   let detail=e&&e.message?e.message:'Không tải được mô hình tách nền.';
+   alert('Kitty chưa tách nền được. Lần đầu cần tải mô hình AI (khoảng vài chục MB), nên em thử Wi‑Fi ổn định và mở lại app bằng Safari nhé. Chi tiết: '+detail);
+ }finally{if(cutButton){cutButton.disabled=false;cutButton.textContent='Tách nền tự động'}}
 }
-function renderCloset(){let box=$('closet-list');if(!box)return;$('closet-count').textContent=wardrobe.length+' món';box.innerHTML='';if(!wardrobe.length){box.innerHTML='<p class="note">Tủ đồ đang trống. Thêm món đầu tiên nhé!</p>';return}wardrobe.forEach((item,i)=>{let card=document.createElement('div');card.className='closet-item';let img=document.createElement('img');img.src=item.image;img.alt=item.name;let b=document.createElement('b');b.textContent=item.name;let sm=document.createElement('small');sm.textContent=[item.category,item.color,item.season].filter(Boolean).join(' · ');let del=document.createElement('button');del.className='delete';del.textContent='Xóa';del.style.fontSize='11px';del.onclick=()=>{if(confirm('Xóa '+item.name+' khỏi tủ đồ?')){wardrobe.splice(i,1);persist();renderCloset()}};const cut=document.createElement('button');cut.className='secondary';cut.textContent=item.backgroundRemoved?'Đã tách nền ✓':'Tách nền tự động';cut.onclick=()=>cutoutClosetItem(item.id);card.append(img,b,sm,cut,del);box.append(card)})}
+function renderCloset(){refreshOutfitBaseOptions();let box=$('closet-list');if(!box)return;$('closet-count').textContent=wardrobe.length+' món';box.innerHTML='';if(!wardrobe.length){box.innerHTML='<p class="note">Tủ đồ đang trống. Thêm món đầu tiên nhé!</p>';return}wardrobe.forEach((item,i)=>{let card=document.createElement('div');card.className='closet-item';let img=document.createElement('img');img.src=item.image;img.alt=item.name;let b=document.createElement('b');b.textContent=item.name;let sm=document.createElement('small');sm.textContent=[item.category,item.color,item.season].filter(Boolean).join(' · ');let del=document.createElement('button');del.className='delete';del.textContent='Xóa';del.style.fontSize='11px';del.onclick=()=>{if(confirm('Xóa '+item.name+' khỏi tủ đồ?')){wardrobe.splice(i,1);persist();renderCloset()}};const cut=document.createElement('button');cut.className='secondary';cut.textContent=item.backgroundRemoved?'Đã tách nền ✓':'Tách nền tự động';cut.onclick=()=>cutoutClosetItem(item.id);card.append(img,b,sm,cut,del);box.append(card)})}
 function pickOne(arr){return arr.length?arr[Math.floor(Math.random()*arr.length)]:null}
-$('generate-outfit').onclick=()=>{let tops=wardrobe.filter(x=>x.category==='Áo'||x.category==='Áo khoác'),bottoms=wardrobe.filter(x=>['Quần','Váy'].includes(x.category)),dresses=wardrobe.filter(x=>x.category==='Đầm'),shoes=wardrobe.filter(x=>x.category==='Giày'),bags=wardrobe.filter(x=>x.category==='Túi'),parts=[];if(dresses.length&&Math.random()<.35)parts=[pickOne(dresses)];else{let top=pickOne(tops.filter(x=>x.category==='Áo'))||pickOne(tops),bottom=pickOne(bottoms);if(top)parts.push(top);if(bottom)parts.push(bottom)}let shoe=pickOne(shoes),bag=pickOne(bags);if(shoe)parts.push(shoe);if(bag)parts.push(bag);if(parts.length<2){$('outfit-result').innerHTML='<p class="note">Em thêm ít nhất một áo và một quần/váy (hoặc một chiếc đầm) để Kitty phối outfit nhé.</p>';return}let profile=readStyleProfile();let result=$('outfit-result');result.innerHTML='';let desc=document.createElement('p');desc.className='style-note';desc.textContent='Gợi ý cho dịp '+(profile.occasion||'đi chơi')+' · vibe '+(profile.vibe||'Korean casual')+' · ưu tiên form '+(profile.fit||'thoải mái')+'. Đây là gợi ý phối từ tủ đồ, em có thể thay món theo sở thích.';let board=document.createElement('div');board.className='outfit-board';parts.forEach(item=>{let wrap=document.createElement('div');wrap.className='outfit-piece';let img=document.createElement('img');img.src=item.image;let b=document.createElement('b');b.textContent=item.name;wrap.append(img,b);board.append(wrap)});let note=document.createElement('p');note.className='hint';note.textContent='Mẹo: thử sơ vin một phần hoặc thêm phụ kiện để tạo điểm nhấn. Chọn trang phục vừa vặn và thoải mái với cơ thể em; cân nặng không quyết định em được mặc gì.';result.append(desc,board,note);window.lastClosetOutfit=parts;renderMannequin(parts)};
+function refreshOutfitBaseOptions(){
+ const sel=$('outfit-base-item');if(!sel)return;const keep=sel.value;
+ sel.innerHTML='<option value="">-- Chọn món đồ --</option>';
+ wardrobe.forEach(item=>{const op=document.createElement('option');op.value=item.id;op.textContent=item.name+' · '+item.category;sel.append(op)});
+ if(wardrobe.some(x=>String(x.id)===keep))sel.value=keep;
+}
+$('outfit-mode').onchange=()=>{$('outfit-base-wrap').style.display=$('outfit-mode').value==='item'?'block':'none'};
+function outfitSeasonMatch(item,season){return !season||season==='Mọi mùa'||!item.season||item.season==='Mọi mùa'||item.season===season}
+function makeOutfitCandidates(pool,base,count){
+ const tops=pool.filter(x=>x.category==='Áo'),outer=pool.filter(x=>x.category==='Áo khoác'),bottoms=pool.filter(x=>['Quần','Váy'].includes(x.category)),dresses=pool.filter(x=>x.category==='Đầm'),shoes=pool.filter(x=>x.category==='Giày'),bags=pool.filter(x=>x.category==='Túi'),accessories=pool.filter(x=>x.category==='Phụ kiện');
+ const candidates=[],seen=new Set(),tries=0;let attempt=0;
+ while(candidates.length<count&&attempt<Math.max(50,count*25)){attempt++;let parts=[];
+  if(base&&['Đầm'].includes(base.category)){parts=[base]}
+  else if(base&&['Quần','Váy'].includes(base.category)){parts=[base,pickOne(tops)]}
+  else if(base&&['Áo','Áo khoác'].includes(base.category)){parts=[base];if(base.category==='Áo')parts.push(pickOne(bottoms));}
+  else if(base&&['Giày','Túi','Phụ kiện'].includes(base.category)){parts=[base];let top=pickOne(tops),bottom=pickOne(bottoms);if(top)parts.push(top);if(bottom)parts.push(bottom)}
+  else if(dresses.length&&Math.random()<.28){parts=[pickOne(dresses)]}
+  else {let top=pickOne(tops),bottom=pickOne(bottoms);if(top)parts.push(top);if(bottom)parts.push(bottom)}
+  if(!parts.filter(Boolean).length)continue;
+  if(!parts.some(x=>['Đầm','Quần','Váy'].includes(x.category))&&!parts.some(x=>x.category==='Đầm')){let b=pickOne(bottoms);if(b&&!parts.includes(b))parts.push(b)}
+  let extras=[pickOne(shoes),pickOne(bags),Math.random()<.45?pickOne(accessories):null].filter(Boolean);
+  extras.forEach(x=>{if(!parts.includes(x))parts.push(x)});
+  parts=parts.filter(Boolean);if(base&&!parts.includes(base))parts.unshift(base);
+  let key=parts.map(x=>x.id).sort().join('|');if(new Set(parts.map(x=>x.id)).size!==parts.length||seen.has(key))continue;
+  seen.add(key);candidates.push(parts);
+ }
+ return candidates;
+}
+$('generate-outfit').onclick=()=>{
+ const mode=$('outfit-mode').value,season=$('outfit-season').value,count=Number($('outfit-count').value||5);
+ let pool=wardrobe.filter(x=>outfitSeasonMatch(x,season));
+ let base=mode==='item'?wardrobe.find(x=>String(x.id)===$('outfit-base-item').value):null;
+ if(mode==='item'&&!base){$('outfit-result').innerHTML='<p class="note">Em chọn một món đồ làm điểm bắt đầu trước nhé.</p>';return}
+ if(base&&!pool.includes(base))pool.push(base);
+ let candidates=makeOutfitCandidates(pool,base,count);
+ if(!candidates.length){$('outfit-result').innerHTML='<p class="note">Tủ đồ chưa đủ món để tạo outfit. Em thử thêm áo và quần/váy, hoặc chọn mùa khác nhé.</p>';return}
+ const profile=readStyleProfile(),result=$('outfit-result');result.innerHTML='';
+ const desc=document.createElement('p');desc.className='style-note';desc.textContent=(mode==='item'?'Phối từ món: '+base.name:'Gợi ý theo thời tiết: '+season)+' · '+candidates.length+' cách phối · vibe '+(profile.vibe||'Mix nhiều phong cách')+'. Chạm “Thử bộ này” để đưa outfit lên ma-nơ-canh.';result.append(desc);
+ candidates.forEach((parts,i)=>{
+  const card=document.createElement('div');card.className='panel';card.style.margin='10px 0';card.style.padding='12px';
+  const title=document.createElement('b');title.textContent='Outfit '+(i+1);card.append(title);
+  const board=document.createElement('div');board.className='outfit-board';parts.forEach(item=>{const wrap=document.createElement('div');wrap.className='outfit-piece';const img=document.createElement('img');img.src=item.image;img.alt=item.name;const b=document.createElement('b');b.textContent=item.name;wrap.append(img,b);board.append(wrap)});card.append(board);
+  const tryBtn=document.createElement('button');tryBtn.className='primary';tryBtn.textContent='Thử bộ này trên ma-nơ-canh ♡';tryBtn.onclick=()=>{window.lastClosetOutfit=parts;renderMannequin(parts);document.getElementById('tryon-preview').scrollIntoView({behavior:'smooth',block:'start'})};card.append(tryBtn);result.append(card);
+ });
+ const note=document.createElement('p');note.className='hint';note.textContent='Gợi ý chỉ dùng những món em đã lưu trong tủ đồ. Nếu một món không hợp thời tiết đã chọn, Kitty sẽ ưu tiên món “Mọi mùa” hoặc món phù hợp mùa đó.';result.append(note);
+};
+refreshOutfitBaseOptions();
+$('outfit-mode').onchange();
 applyStyleProfile();renderCloset();
+
 
 // My Little Places: personal wishlist and visited-place journal.
 function resetPlaceForm(){editingPlaceId=null;['place-name','place-address','place-date','place-budget','place-with','place-notes'].forEach(id=>$(id).value='');$('place-type').selectedIndex=0;$('place-status-input').value='wish';$('place-rating').value='';$('save-place').textContent='♡ Lưu địa điểm';$('cancel-place-edit').hidden=true}

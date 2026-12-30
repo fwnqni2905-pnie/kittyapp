@@ -1,7 +1,3 @@
 {
-  "functions": {
-    "api/tryon.js": {
-      "maxDuration": 60
-    }
-  }
+  "installCommand": "npm install"
 }

@@ -22,3 +22,13 @@ Do not put the HF token in `index.html`, Supabase, or any client-side code.
 - Hugging Face ZeroGPU has daily free quotas and queueing; availability and quotas can change. This is not unlimited or guaranteed.
 - The original IDM-VTON model has a non-commercial license. Use only for personal, non-commercial testing unless you have the necessary rights.
 - The serverless function has a 60-second execution limit in this Vercel config. If the Space queue takes longer, the request may time out; a production-grade implementation would use an asynchronous job/status flow.
+
+
+Build configuration correction: removed the invalid `functions` glob. Vercel auto-detects `api/tryon.js` from the `api` directory. On Hobby, execution duration may be limited; long GPU queues can time out.
+
+FASHN VTON v1.5 integration update:
+- API now connects to the official `fashn-ai/fashn-vton-1.5` Hugging Face Space and calls `/try_on`.
+- Uses one garment per inference during the first validation pass (tops, bottoms, one-pieces).
+- Garment photo type is set to `flat-lay`, appropriate for closet product photos.
+- Existing HF_TOKEN is reused; no paid API key is required. Hugging Face GPU availability/queue and quotas may vary.
+- The model supports flat-lay garments and is maskless, but body-shape preservation can still be imperfect.

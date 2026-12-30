@@ -202,7 +202,7 @@ label{display:block;font-size:12px;font-weight:800;color:#997987;margin-bottom:7
    </div>
   </div>
   <div id="fit-preview-result" class="fit-result" aria-live="polite"><b>Góc phối đồ của em</b><p class="hint">Khi chọn đồ, ảnh từng món sẽ xuất hiện ở đây để em kiểm tra outfit trước khi tạo ảnh thử đồ.</p></div>
-  <div class="fit-engine-note"><b>✨ AI Virtual Try-On</b><p>Thử outfit trực tiếp trên Body Model 02. Ảnh được gửi tới backend riêng của Kitty để xử lý; không mở website thử đồ bên ngoài.</p><div class="fit-engine-actions"><button class="primary" id="fit-ai-generate" type="button">✨ AI mặc thử outfit này</button><span id="fit-ai-status" class="hint" aria-live="polite">Chọn ít nhất một món đồ để bắt đầu.</span></div><div id="fit-ai-result" class="fit-ai-result" aria-live="polite"></div><p class="hint">Lần đầu có thể phải chờ hàng đợi GPU. Kết quả là ảnh AI ước lượng, không phải số đo may đo chính xác.</p></div>
+  <div class="fit-engine-note"><b>✨ AI Virtual Try-On</b><p>Thử outfit trực tiếp trên Body Model 02. Ảnh được gửi tới backend riêng của Kitty để xử lý; không mở website thử đồ bên ngoài.</p><div class="fit-engine-actions"><button class="primary" id="fit-ai-generate" type="button">✨ FASHN AI mặc thử món này</button><span id="fit-ai-status" class="hint" aria-live="polite">Chọn ít nhất một món đồ để bắt đầu.</span></div><div id="fit-ai-result" class="fit-ai-result" aria-live="polite"></div><p class="hint">Lần đầu có thể phải chờ hàng đợi GPU. Kết quả là ảnh AI ước lượng, không phải số đo may đo chính xác.</p></div>
  </div>
 </section>
 <section class="section" id="places">
@@ -592,21 +592,21 @@ $('fit-ai-generate').onclick=async()=>{
  const chosen=fitSelectedIds.map(id=>wardrobe.find(x=>String(x.id)===String(id))).filter(Boolean);
  const status=$('fit-ai-status'),resultBox=$('fit-ai-result'),btn=$('fit-ai-generate');
  if(!chosen.length){status.textContent='Em chọn ít nhất một món đồ trước nhé.';return;}
- if(chosen.length>3){status.textContent='Bản thử nghiệm giới hạn 3 món mỗi lần để tránh quá thời gian xử lý.';return;}
+ if(chosen.length>1){status.textContent='Bản thử nghiệm FASHN hiện xử lý từng món một. Em bỏ chọn bớt, thử áo hoặc quần riêng trước nhé.';return;}
  btn.disabled=true;btn.textContent='Đang gửi tới AI…';resultBox.innerHTML='';status.textContent='Đang chuẩn bị ảnh Body Model và outfit…';
  try{
    const bodyImage=await blobToDataUrl($('fit-body-model').src);
    const garments=chosen.map(x=>({name:x.name,category:x.category,image:x.image}));
-   status.textContent='AI đang xử lý outfit. Có thể mất vài phút nếu GPU đang xếp hàng…';
+   status.textContent='FASHN VTON 1.5 đang xử lý món đồ. Có thể phải chờ GPU miễn phí…';
    const response=await fetch('/api/tryon',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bodyImage,garments})});
    const payload=await response.json().catch(()=>({}));
    if(!response.ok)throw new Error(payload.error||'Backend chưa sẵn sàng. Kiểm tra cấu hình HF_TOKEN trên Vercel.');
    const img=document.createElement('img');img.alt='Ảnh AI thử outfit trên Body Model 02';img.src=payload.image;
-   const title=document.createElement('b');title.textContent='Outfit thử trên Body Model 02 ♡';
+   const title=document.createElement('b');title.textContent='Món đồ thử trên Body Model 02 ♡';
    const note=document.createElement('p');note.className='hint';note.textContent='Ảnh AI tạo từ '+chosen.map(x=>x.name).join(', ')+'. Vóc dáng có thể sai lệch nhẹ so với mẫu gốc.';
    resultBox.append(title,img,note);status.textContent='Đã tạo ảnh thử đồ!';
  }catch(err){console.error(err);status.textContent=err.message||'Không thể tạo ảnh lúc này.';}
- finally{btn.disabled=false;btn.textContent='✨ AI mặc thử outfit này';}
+ finally{btn.disabled=false;btn.textContent='✨ FASHN AI mặc thử món này';}
 };
 
 renderFitRoom();
